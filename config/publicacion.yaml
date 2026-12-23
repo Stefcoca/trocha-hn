@@ -1,0 +1,13 @@
+# Puerta de publicación (docs/20 §6b y decisión D12). Qué datos pueden salir hacia la API.
+#
+# D12 (15-dic-2026): POR AHORA NINGÚN DATO ES PÚBLICO. La lista está vacía a propósito.
+# Un dataset solo sale si se cumplen TODAS estas condiciones (si falta una, no sale):
+#   1. aparece en `habilitados` (esta decisión es de la autora y persiste aunque un adaptador reescriba el FUENTE.json);
+#   2. su FUENTE.json dice `publicable: true` (también decisión de la autora; ningún adaptador lo pone);
+#   3. su FUENTE.json es válido y declara una `redistribucion` distinta de «no»;
+#   4. no es un dataset de trabajo (`proyectos`), ni de `campo/`, `local/`, INFORM, hogares o personas (nunca, sin importar lo anterior).
+# Identificadores: «compartida/<carpeta>» (p. ej. compartida/limites_admin_hn) o «<municipio>/<dataset>» (p. ej. lepaterique/localidades).
+habilitados:
+  valor: []
+  estado: decision_usuaria
+  fuente: "D12 (autora, 15-dic-2026): por ahora ningún dato es público; marcar un dataset como publicable es una decisión posterior, dataset por dataset. Ver docs/20_ARQUITECTURA_DE_DATOS.md."

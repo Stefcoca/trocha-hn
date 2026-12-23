@@ -1,0 +1,16 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic-settings>=2.4
+python-multipart>=0.0.9
+pyyaml>=6.0
+pandas>=2.2
+numpy>=1.26
+geopandas>=1.0          # incluye shapely, pyproj y pyogrio (lectura de shapefile/GDB/GeoPackage)
+httpx>=0.27
+rasterio>=1.3           # leer el DEM del perfil del terreno (si falta, el perfil se declara «no disponible»)
+pytest>=8.0
+# Opcionales:
+openpyxl>=3.1             # leer Excel (importador de la matriz INFORM y de datos nacionales)
+# supabase>=2.5              # DATA_BACKEND=supabase
+# google-cloud-vision>=3.7   # /api/vision/generica (OCR y etiquetas generales; NO detecta daños viales)
+# Visión por computador: ml/requirements-ml.txt   ·   Earth Engine / rásters: requirements-gee.txt

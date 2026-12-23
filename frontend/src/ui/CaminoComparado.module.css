@@ -1,0 +1,85 @@
+.escena {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--calcite-corner-radius-sm);
+  box-shadow: var(--calcite-shadow-sm);
+  background-color: var(--calcite-color-surface-1);
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.lienzo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.rotulo {
+  position: absolute;
+  top: var(--calcite-spacing-sm);
+  padding: 2px var(--calcite-spacing-sm);
+  border-radius: 2px;
+  background-color: var(--calcite-color-foreground-1);
+  color: var(--calcite-color-text-1);
+  font-size: var(--calcite-font-size-sm);
+  line-height: var(--calcite-font-line-height-sm);
+  pointer-events: none;
+}
+
+.asa {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 28px;
+  margin-left: -14px;
+  cursor: ew-resize;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.asa::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--calcite-color-text-1);
+}
+
+.asa:focus-visible {
+  outline: 2px solid var(--calcite-color-focus);
+}
+
+.perilla {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--calcite-color-text-1);
+  color: var(--calcite-color-foreground-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.escala {
+  position: absolute;
+  left: var(--calcite-spacing-md);
+  bottom: var(--calcite-spacing-md);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  pointer-events: none;
+  font-size: var(--calcite-font-size-sm);
+  line-height: var(--calcite-font-line-height-sm);
+}
+
+.regla {
+  height: 4px;
+  border-bottom: 2px solid var(--calcite-color-text-1);
+  border-left: 2px solid var(--calcite-color-text-1);
+  border-right: 2px solid var(--calcite-color-text-1);
+}

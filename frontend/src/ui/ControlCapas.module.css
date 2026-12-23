@@ -1,0 +1,10 @@
+.acciones {
+  display: flex;
+  gap: var(--calcite-spacing-xxs);
+}
+
+.grupo {
+  margin: 0;
+  font-size: var(--calcite-font-size-relative-base);
+  font-weight: var(--calcite-font-weight-semibold);
+}

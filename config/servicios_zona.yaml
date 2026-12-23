@@ -1,0 +1,75 @@
+# Análisis de la zona: qué servicios se miden y a cuántos minutos por la red es razonable tenerlos.
+#
+# ██ TODOS LOS UMBRALES SON SUPUESTOS ██  Se pusieron para que la maqueta (una red ficticia de ~53 km, donde ningún viaje pasa de ~30 min)
+# muestre contrastes entre comunidades. NO vienen de una norma ni de la práctica de una institución. Con datos reales hay que fijarlos con quien
+# corresponda (SEDUC, SESAL, la municipalidad, la comunidad) y, mientras no se haga, el análisis es una ilustración de cómo se vería, no un diagnóstico.
+#
+# Cómo se mide: tiempo por la red vial (Dijkstra, velocidades de config/general.yaml) desde el tramo al que pertenece la comunidad hasta el tramo
+# más cercano que tiene el servicio. No incluye el trayecto a pie desde la casa ni el tiempo de espera. Una comunidad fuera del área de influencia
+# de la red queda «sin acceso por la red»: no se le inventa un tiempo.
+#
+# Cada servicio: dataset de donde salen los puntos (data/catalog/datasets.yaml) y, si el dataset mezcla tipos, el valor de `tipo` que se toma.
+
+servicios:
+  - id: escuela
+    nombre: "Escuelas"
+    dataset: escuelas
+    tipo: null
+    umbral_tiempo_min: 10
+    estado: supuesto
+    fuente: null
+    nota: "Valor de maqueta, sin referencia. Los niños suelen ir a pie: la red solo mide el tramo que se recorre por el camino. Validar con SEDUC y con la comunidad."
+
+  - id: salud
+    nombre: "Centros de salud (públicos)"
+    dataset: centros_salud
+    tipo: null
+    umbral_tiempo_min: 15
+    estado: supuesto
+    fuente: null
+    nota: "Valor de maqueta, sin referencia. Para una emergencia obstétrica o un accidente el tiempo razonable puede ser menor; fijarlo con SESAL."
+
+  - id: clinica
+    nombre: "Clínicas privadas"
+    dataset: puntos_interes
+    tipo: clinica
+    umbral_tiempo_min: 20
+    estado: supuesto
+    fuente: null
+    nota: "Valor de maqueta, sin referencia. Es un servicio complementario al público; no sustituye la cobertura de salud."
+
+  - id: farmacia
+    nombre: "Farmacias"
+    dataset: puntos_interes
+    tipo: farmacia
+    umbral_tiempo_min: 10
+    estado: supuesto
+    fuente: null
+    nota: "Valor de maqueta, sin referencia."
+
+  - id: mercado
+    nombre: "Mercados"
+    dataset: puntos_interes
+    tipo: mercado
+    umbral_tiempo_min: 20
+    estado: supuesto
+    fuente: null
+    nota: "Valor de maqueta, sin referencia: se va menos veces que a la escuela o a la farmacia, por eso el umbral es mayor."
+
+  - id: acopio
+    nombre: "Centros de acopio de café"
+    dataset: puntos_interes
+    tipo: acopio
+    umbral_tiempo_min: 15
+    estado: supuesto
+    fuente: null
+    nota: "Valor de maqueta, sin referencia. El café recién cortado (cereza) tolera menos tiempo que el café seco; definirlo con quien conoce la cosecha."
+
+  - id: albergue
+    nombre: "Albergues de emergencia"
+    dataset: puntos_interes
+    tipo: albergue
+    umbral_tiempo_min: 15
+    estado: supuesto
+    fuente: null
+    nota: "Valor de maqueta, sin referencia. En una emergencia (deslizamiento, inundación) la ruta puede estar cortada: el tiempo calculado es en condiciones normales."

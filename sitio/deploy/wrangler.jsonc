@@ -1,0 +1,16 @@
+{
+  // Worker que solo sirve archivos estáticos (sitio/dist, generado con `node ../build.mjs`). Sin código de servidor.
+  "name": "trochahn",
+  "compatibility_date": "2025-11-01",
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "../dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // Dominios: al desplegar, Cloudflare crea los registros DNS y los certificados.
+  "routes": [
+    { "pattern": "trochahn.com", "custom_domain": true },
+    { "pattern": "www.trochahn.com", "custom_domain": true }
+  ]
+}

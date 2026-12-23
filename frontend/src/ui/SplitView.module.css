@@ -1,0 +1,57 @@
+/* Las variantes (sola, mapaSolo…) van después de la clase base que modifican: con el mismo peso, en CSS manda la regla que está más abajo. */
+.rejilla {
+  display: grid;
+  grid-template-columns: minmax(340px, 440px) minmax(0, 1fr);
+  gap: var(--calcite-spacing-lg);
+  align-items: start;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--calcite-spacing-md);
+  min-width: 0;
+}
+
+/* El mapa acompaña al desplazarse por la lista; en pantalla angosta pasa arriba, con altura fija. */
+.mapa {
+  position: sticky;
+  top: var(--calcite-spacing-md);
+  /* Cabe bajo el encabezado y el título, igual que el mapa a todo el ancho: así la pantalla no desplaza de más al abrirse. */
+  height: calc(100vh - 160px);
+  min-height: 420px;
+}
+
+.sola {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* A todo el ancho no hay lista que desplazar: el mapa cabe en lo que queda de pantalla bajo el encabezado, para que sus controles se vean completos. */
+.mapaSolo {
+  height: calc(100vh - 160px);
+  min-height: 460px;
+  position: static;
+}
+
+/* Con el título flotando dentro de un panel no hay fila de título: el mapa gana ese alto. */
+.mapaConLateralSinFila {
+  height: calc(100vh - 110px);
+}
+
+.mapaSoloSinFila {
+  height: calc(100vh - 110px);
+}
+
+/* En pantalla angosta (al final: debe ganar a las variantes de arriba, como el @media de Fluent). */
+@media (max-width: 900px) {
+  .rejilla {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mapa {
+    position: static;
+    height: 340px;
+    min-height: 340px;
+    order: -1;
+  }
+}

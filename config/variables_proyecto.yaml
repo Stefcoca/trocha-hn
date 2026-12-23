@@ -1,0 +1,77 @@
+# Catálogo de variables de un punto de estudio (proyecto). Alimenta la ficha de generalidades y su completitud («14 de 22 variables»).
+#
+# Cada variable dice DE DÓNDE SALE su valor:
+#   declarada : la escribe una persona en la ficha (nombre, responsable, coordenada...).
+#   derivada  : se calcula de la geometría y de capas que ya tiene el sistema (municipio, longitud, pendiente, población...).
+#   medida    : sale de una inspección o del video (condición, daños, fecha de captura).
+# `procedencia` es el LINAJE del dato (qué dataset o módulo lo produce). No es la `fuente` normativa de un parámetro.
+#
+# `etapa` es la etapa del plan en que la variable se puede llenar de verdad; solo cuentan para la completitud las de `etapas_disponibles`.
+# Las demás se muestran como «aún no disponible»: no se rellenan ni se inventan.
+#
+# ██ PENDIENTE DE LA INGENIERA ██  Esta lista es una PROPUESTA de trabajo, no una norma: falta que quien gestione proyectos la valide
+# (qué variables son obligatorias, cuáles faltan, cuáles sobran). Mientras tanto queda como supuesto.
+
+estado: supuesto
+fuente: null
+nota: "Lista propuesta de variables por punto de estudio (16-nov-2026). Falta validarla con quien gestiona proyectos viales: cuáles son obligatorias, cuáles faltan y cuáles sobran."
+
+etapas_disponibles: [A, B, C]
+
+grupos:
+  - {id: identificacion, nombre: "Identificación"}
+  - {id: localizacion, nombre: "Localización"}
+  - {id: via, nombre: "Vía"}
+  - {id: terreno, nombre: "Terreno"}
+  - {id: clima_ambiente, nombre: "Clima y ambiente"}
+  - {id: social, nombre: "Beneficiarios"}
+  - {id: condicion, nombre: "Condición y evidencia"}
+  - {id: gestion, nombre: "Gestión"}
+
+variables:
+  # ---- Identificación
+  - {id: id, nombre: "Código del proyecto", grupo: identificacion, origen: declarada, obligatoria: true, etapa: A, procedencia: "automático al crear"}
+  - {id: nombre, nombre: "Nombre", grupo: identificacion, origen: declarada, obligatoria: true, etapa: A, procedencia: "ficha"}
+  - {id: descripcion, nombre: "Descripción", grupo: identificacion, origen: declarada, obligatoria: false, etapa: A, procedencia: "ficha"}
+  - {id: responsable, nombre: "Responsable", grupo: identificacion, origen: declarada, obligatoria: true, etapa: A, procedencia: "ficha"}
+  - {id: fecha_registro, nombre: "Fecha de registro", grupo: identificacion, origen: declarada, obligatoria: true, etapa: A, procedencia: "automático al crear"}
+  - {id: origen_datos, nombre: "Origen de los datos (propio / de otra persona)", grupo: identificacion, origen: declarada, obligatoria: true, etapa: A, procedencia: "ficha"}
+  # ---- Localización
+  - {id: lat, nombre: "Latitud", grupo: localizacion, origen: declarada, unidad: "grados", obligatoria: true, etapa: A, procedencia: "ficha (clic en el mapa o escrita)"}
+  - {id: lon, nombre: "Longitud", grupo: localizacion, origen: declarada, unidad: "grados", obligatoria: true, etapa: A, procedencia: "ficha (clic en el mapa o escrita)"}
+  - {id: carretera_id, nombre: "Carretera", grupo: localizacion, origen: declarada, obligatoria: true, etapa: A, procedencia: "red_vial"}
+  - {id: km_ini, nombre: "Km inicial", grupo: localizacion, origen: declarada, unidad: "km", obligatoria: true, etapa: A, procedencia: "ficha"}
+  - {id: km_fin, nombre: "Km final", grupo: localizacion, origen: declarada, unidad: "km", obligatoria: true, etapa: A, procedencia: "ficha"}
+  - {id: municipio, nombre: "Municipio", grupo: localizacion, origen: derivada, obligatoria: true, etapa: A, procedencia: "limites_admin (por la coordenada) o, sin coordenada, los tramos del proyecto"}
+  - {id: departamento, nombre: "Departamento", grupo: localizacion, origen: derivada, obligatoria: true, etapa: A, procedencia: "limites_admin (por la coordenada) o, sin coordenada, los tramos del proyecto"}
+  - {id: longitud_km, nombre: "Longitud", grupo: localizacion, origen: derivada, unidad: "km", obligatoria: false, etapa: A, procedencia: "tramos del proyecto"}
+  - {id: tramos, nombre: "Número de tramos", grupo: localizacion, origen: derivada, obligatoria: false, etapa: A, procedencia: "tramos del proyecto"}
+  # ---- Vía
+  - {id: superficie, nombre: "Superficie", grupo: via, origen: derivada, obligatoria: true, etapa: A, procedencia: "red_vial"}
+  - {id: clasificacion, nombre: "Clasificación vial", grupo: via, origen: derivada, obligatoria: false, etapa: A, procedencia: "red_vial / clasificación por tránsito"}
+  - {id: ancho_m, nombre: "Ancho de calzada", grupo: via, origen: derivada, unidad: "m", obligatoria: false, etapa: A, procedencia: "red_vial"}
+  - {id: tpda, nombre: "Tránsito diario (TPDA)", grupo: via, origen: derivada, unidad: "veh/día", obligatoria: false, etapa: A, procedencia: "red_vial"}
+  # ---- Terreno
+  - {id: pendiente_pct, nombre: "Pendiente media del terreno (capa actual)", grupo: terreno, origen: derivada, unidad: "%", obligatoria: false, etapa: A, procedencia: "estadisticas_tramo / grilla"}
+  - {id: elevacion_min_m, nombre: "Elevación mínima", grupo: terreno, origen: derivada, unidad: "m", obligatoria: false, etapa: B, procedencia: "DEM (perfil del terreno)"}
+  - {id: elevacion_max_m, nombre: "Elevación máxima", grupo: terreno, origen: derivada, unidad: "m", obligatoria: false, etapa: B, procedencia: "DEM (perfil del terreno)"}
+  - {id: desnivel_m, nombre: "Desnivel acumulado", grupo: terreno, origen: derivada, unidad: "m", obligatoria: false, etapa: B, procedencia: "DEM (perfil del terreno)"}
+  - {id: pendiente_dem_max_pct, nombre: "Pendiente máxima del perfil", grupo: terreno, origen: derivada, unidad: "%", obligatoria: false, etapa: B, procedencia: "DEM (perfil del terreno)"}
+  # ---- Clima y ambiente
+  - {id: lluvia_anual_mm, nombre: "Lluvia anual del entorno (vía)", grupo: clima_ambiente, origen: derivada, unidad: "mm", obligatoria: false, etapa: A, procedencia: "estadisticas_tramo / clima_grilla"}
+  - {id: riesgo_climatico_max, nombre: "Riesgo climático máximo", grupo: clima_ambiente, origen: derivada, unidad: "0–100", obligatoria: false, etapa: A, procedencia: "módulo climate"}
+  - {id: nivel_ambiental, nombre: "Nivel ambiental (tamizaje)", grupo: clima_ambiente, origen: derivada, obligatoria: false, etapa: A, procedencia: "módulo climate (tamizaje, no es trámite legal)"}
+  # ---- Beneficiarios
+  - {id: poblacion_directa, nombre: "Población directa", grupo: social, origen: derivada, unidad: "hab.", obligatoria: false, etapa: A, procedencia: "comunidades + módulo impact"}
+  - {id: escuelas, nombre: "Escuelas en el área de influencia", grupo: social, origen: derivada, obligatoria: false, etapa: A, procedencia: "escuelas + módulo impact"}
+  - {id: centros_salud, nombre: "Centros de salud en el área de influencia", grupo: social, origen: derivada, obligatoria: false, etapa: A, procedencia: "centros_salud + módulo impact"}
+  # ---- Condición y evidencia
+  - {id: indice_condicion_medio, nombre: "Índice de condición medio", grupo: condicion, origen: medida, unidad: "0–100", obligatoria: false, etapa: A, procedencia: "inspecciones"}
+  - {id: tramos_inspeccionados, nombre: "Tramos con inspección", grupo: condicion, origen: medida, obligatoria: false, etapa: A, procedencia: "inspecciones"}
+  - {id: videos_registrados, nombre: "Videos registrados", grupo: condicion, origen: medida, obligatoria: false, etapa: C, procedencia: "evidencia del proyecto"}
+  - {id: fecha_ultima_captura, nombre: "Fecha de la última captura", grupo: condicion, origen: medida, obligatoria: false, etapa: C, procedencia: "evidencia del proyecto"}
+  - {id: fotogramas_marcados, nombre: "Fotogramas inspeccionados", grupo: condicion, origen: medida, obligatoria: false, etapa: C, procedencia: "inspección asistida"}
+  # ---- Gestión
+  - {id: tratamiento, nombre: "Tratamiento propuesto", grupo: gestion, origen: declarada, obligatoria: false, etapa: A, procedencia: "ficha"}
+  - {id: presupuesto, nombre: "Presupuesto", grupo: gestion, origen: declarada, unidad: "HNL", obligatoria: false, etapa: A, procedencia: "ficha"}
+  - {id: fase, nombre: "Fase del ciclo", grupo: gestion, origen: derivada, obligatoria: false, etapa: A, procedencia: "ciclo del proyecto"}

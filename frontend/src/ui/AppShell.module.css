@@ -1,0 +1,36 @@
+.raiz {
+  height: 100vh;
+}
+
+.acciones {
+  display: flex;
+  align-items: center;
+  gap: var(--calcite-spacing-sm);
+  /* La navegación de Calcite no da margen al borde derecho: sin esto el botón del tema queda pegado al borde de la pantalla (con el anillo de foco recortado). */
+  padding-inline-end: var(--calcite-spacing-md);
+}
+
+.separador {
+  width: 1px;
+  height: 24px;
+  align-self: center;
+  background-color: var(--calcite-color-border-2);
+}
+
+.cuerpo {
+  height: 100%;
+  overflow-y: auto;
+  background-color: var(--calcite-color-surface-1);
+}
+
+.contenido {
+  padding: var(--calcite-spacing-md) var(--calcite-spacing-lg);
+}
+
+/* En un teléfono la fila de navegación (marca + secciones + vistas + idioma y tema) no cabe y dejaba «Red general» inalcanzable: se desliza de lado. Al final: debe ganar a lo anterior. */
+@media (max-width: 900px) {
+  .raiz calcite-navigation {
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+}

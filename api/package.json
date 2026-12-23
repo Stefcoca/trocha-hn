@@ -1,0 +1,10 @@
+{
+  "name": "trocha-api-local",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/worker.test.mjs",
+    "dev": "npx wrangler dev"
+  }
+}

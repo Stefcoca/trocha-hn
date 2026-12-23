@@ -1,0 +1,56 @@
+# Riesgo climático por tramo y escenario (índice simple por reglas, 0–100).
+#
+#   riesgo = 100 × Σ (peso_i × sub_i) / Σ peso_i        con sub_i normalizado 0–1 con escala fija
+#
+# No es un modelo predictivo: es un índice de exposición/susceptibilidad. Cómo sustituirlo por un modelo
+# real (regresión/ML sobre daños históricos) está en docs/01_ARQUITECTURA.md §"Riesgo climático".
+
+escenarios:
+  - id: historico
+    nombre: "Clima histórico (línea base)"
+    cambio_lluvia_extrema_pct: 0
+    cambio_lluvia_anual_pct: 0
+    estado: referenciado
+    fuente: chirps
+    nota: "Línea base = estadísticas de lluvia observada (en la maqueta, inventadas)."
+  - id: ssp245_2050
+    nombre: "SSP2-4.5, hacia 2050"
+    cambio_lluvia_extrema_pct: 8
+    cambio_lluvia_anual_pct: -5
+    estado: supuesto
+    fuente: cmip6
+    nota: >
+      Porcentajes ILUSTRATIVOS. La literatura para Centroamérica apunta a menos lluvia anual y eventos extremos
+      más intensos, pero la magnitud varía por modelo y zona: sustituir por valores extraídos de CMIP6
+      (WorldClim / NEX-GDDP / Atlas del IPCC) para la zona de estudio.
+  - id: ssp585_2050
+    nombre: "SSP5-8.5, hacia 2050"
+    cambio_lluvia_extrema_pct: 15
+    cambio_lluvia_anual_pct: -10
+    estado: supuesto
+    fuente: cmip6
+    nota: "Porcentajes ILUSTRATIVOS (ver nota anterior)."
+
+subindicadores:
+  estado: supuesto
+  fuente: sieca_mantenimiento
+  nota: "Variables típicas de vulnerabilidad vial ante lluvia; escalas y pesos son supuestos."
+  lista:
+    - {id: lluvia_extrema,   nombre: "Lluvia máxima en 24 h (mm), ajustada por escenario", campo: lluvia_max_24h_mm, escala: {min: 60, max: 220}, peso: 25, aplica_cambio: cambio_lluvia_extrema_pct}
+    - {id: pendiente,        nombre: "Pendiente media del terreno (%)",                    campo: pendiente_pct,     escala: {min: 2, max: 35},  peso: 15}
+    - {id: deslizamiento,    nombre: "Amenaza por deslizamiento (0–3)",                    campo: amenaza_deslizamiento, escala: {min: 0, max: 3}, peso: 20}
+    - {id: inundacion,       nombre: "Amenaza por inundación (0–3)",                       campo: amenaza_inundacion,    escala: {min: 0, max: 3}, peso: 15}
+    - {id: cruces_cauce,     nombre: "Cruces de cauce por km",                             campo: cruces_cauce_por_km,   escala: {min: 0, max: 3}, peso: 10}
+    - {id: drenaje,          nombre: "Drenaje deficiente observado (0–1)",                 campo: drenaje_deficiente,    escala: {min: 0, max: 1}, peso: 10}
+    - {id: superficie,       nombre: "Superficie no pavimentada (más erosionable)",        campo: es_no_pavimentada,     escala: {min: 0, max: 1}, peso: 5}
+
+niveles_amenaza: {ninguna: 0, baja: 1, media: 2, alta: 3}
+
+categorias:
+  - {nombre: alto,  min: 60, color: "#c62828"}
+  - {nombre: medio, min: 35, color: "#e8731a"}
+  - {nombre: bajo,  min: 0,  color: "#2e9e5b"}
+categorias_meta:
+  estado: supuesto
+  fuente: null
+  nota: "Cortes ilustrativos."

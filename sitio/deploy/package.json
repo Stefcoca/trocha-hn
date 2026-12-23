@@ -1,0 +1,17 @@
+{
+  "name": "trochahn-deploy",
+  "private": true,
+  "description": "Despliegue del sitio estático (sitio/dist) como Worker con archivos estáticos, con Wrangler (fijado a 4.50.0 porque el Node local es 22.14).",
+  "scripts": {
+    "build": "node ../build.mjs",
+    "dryrun": "node ../build.mjs && wrangler deploy --dry-run",
+    "deploy": "node ../build.mjs && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.50.0"
+  },
+  "allowScripts": {
+    "esbuild@0.25.4": true,
+    "workerd@1.20251118.0": true
+  }
+}

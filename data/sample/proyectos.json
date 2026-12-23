@@ -1,0 +1,248 @@
+{
+ "aviso": "DATOS FICTICIOS DE MAQUETA — generados por scripts/make_sample_data.py. No representan ningún lugar real.",
+ "proyectos": [
+  {
+   "id": "P-001",
+   "nombre": "Mejoramiento Ramal Demo Quebrada Seca",
+   "carretera_id": "RM05",
+   "km_ini": 0,
+   "km_fin": 5.4,
+   "descripcion": "Idea presentada por el patronato (ficticio).",
+   "tratamiento": "np_regravado",
+   "presupuesto": null,
+   "costo_real": 0,
+   "avance_fisico_pct": 0,
+   "avance_programado_pct": 0,
+   "requisitos_cumplidos": [
+    "problema"
+   ],
+   "aprobaciones": {},
+   "hitos": [],
+   "lecciones": [],
+   "ficticio": true
+  },
+  {
+   "id": "P-002",
+   "nombre": "Regravado y drenaje Ramal Demo La Montañita",
+   "carretera_id": "RM02",
+   "km_ini": 0,
+   "km_fin": 7.0,
+   "descripcion": "Perfil en elaboración; falta el tamizaje ambiental.",
+   "tratamiento": "np_regravado",
+   "presupuesto": 5200000,
+   "costo_real": 0,
+   "avance_fisico_pct": 0,
+   "avance_programado_pct": 0,
+   "requisitos_cumplidos": [
+    "problema",
+    "condicion",
+    "beneficiarios",
+    "alternativas"
+   ],
+   "aprobaciones": {
+    "G1": {
+     "fecha": "2026-06-02",
+     "rol": "Unidad técnica municipal"
+    }
+   },
+   "hitos": [],
+   "lecciones": [],
+   "ficticio": true
+  },
+  {
+   "id": "P-003",
+   "nombre": "Recapeo Troncal Demo km 8–11",
+   "carretera_id": "RD01",
+   "km_ini": 8.0,
+   "km_fin": 11.0,
+   "descripcion": "Viable; lista para decisión de inversión (puerta G4 lista para aprobar).",
+   "tratamiento": "pav_recapeo",
+   "presupuesto": 13800000,
+   "costo_real": 0,
+   "avance_fisico_pct": 0,
+   "avance_programado_pct": 0,
+   "requisitos_cumplidos": [
+    "problema",
+    "condicion",
+    "beneficiarios",
+    "alternativas",
+    "tamizaje_amb",
+    "diseno",
+    "presupuesto",
+    "eval_economica",
+    "ambiental",
+    "financiamiento",
+    "priorizacion"
+   ],
+   "aprobaciones": {
+    "G1": {
+     "fecha": "2026-02-10",
+     "rol": "Unidad técnica"
+    },
+    "G2": {
+     "fecha": "2026-04-22",
+     "rol": "Unidad técnica"
+    },
+    "G3": {
+     "fecha": "2026-08-30",
+     "rol": "Comité de inversión"
+    }
+   },
+   "hitos": [],
+   "lecciones": [],
+   "ficticio": true
+  },
+  {
+   "id": "P-004",
+   "nombre": "Rehabilitación Troncal Demo km 14.5–17",
+   "carretera_id": "RD01",
+   "km_ini": 14.5,
+   "km_fin": 17.0,
+   "descripcion": "En ejecución con retraso y sobrecosto proyectado.",
+   "tratamiento": "pav_rehabilitacion",
+   "presupuesto": 22500000,
+   "costo_real": 12400000,
+   "avance_fisico_pct": 45,
+   "avance_programado_pct": 62,
+   "fecha_inicio": "2026-05-04",
+   "fecha_fin_programada": "2026-12-18",
+   "requisitos_cumplidos": [
+    "problema",
+    "condicion",
+    "beneficiarios",
+    "alternativas",
+    "tamizaje_amb",
+    "diseno",
+    "presupuesto",
+    "eval_economica",
+    "ambiental",
+    "financiamiento",
+    "priorizacion",
+    "contrato",
+    "cronograma"
+   ],
+   "aprobaciones": {
+    "G1": {
+     "fecha": "2025-09-01",
+     "rol": "Unidad técnica"
+    },
+    "G2": {
+     "fecha": "2025-11-12",
+     "rol": "Unidad técnica"
+    },
+    "G3": {
+     "fecha": "2026-02-20",
+     "rol": "Comité de inversión"
+    },
+    "G4": {
+     "fecha": "2026-03-15",
+     "rol": "Comité de inversión"
+    },
+    "G5": {
+     "fecha": "2026-05-04",
+     "rol": "Supervisión"
+    }
+   },
+   "hitos": [
+    {
+     "nombre": "Movilización",
+     "programado": "2026-05-15",
+     "real": "2026-05-20"
+    },
+    {
+     "nombre": "Fresado y reparación de base",
+     "programado": "2026-08-15",
+     "real": "2026-09-28"
+    },
+    {
+     "nombre": "Carpeta asfáltica",
+     "programado": "2026-11-10",
+     "real": null
+    },
+    {
+     "nombre": "Señalización y recepción",
+     "programado": "2026-12-18",
+     "real": null
+    }
+   ],
+   "lecciones": [],
+   "ficticio": true
+  },
+  {
+   "id": "P-005",
+   "nombre": "Regravado Ramal Demo Vega Honda",
+   "carretera_id": "RM03",
+   "km_ini": 0,
+   "km_fin": 4.5,
+   "descripcion": "Obra recibida; en cierre (faltan re-medición y lecciones).",
+   "tratamiento": "np_regravado",
+   "presupuesto": 2600000,
+   "costo_real": 2710000,
+   "avance_fisico_pct": 100,
+   "avance_programado_pct": 100,
+   "fecha_inicio": "2026-02-02",
+   "fecha_fin_programada": "2026-04-30",
+   "requisitos_cumplidos": [
+    "problema",
+    "condicion",
+    "beneficiarios",
+    "alternativas",
+    "tamizaje_amb",
+    "diseno",
+    "presupuesto",
+    "eval_economica",
+    "ambiental",
+    "financiamiento",
+    "priorizacion",
+    "contrato",
+    "cronograma",
+    "avance_100",
+    "calidad",
+    "as_built",
+    "liquidacion"
+   ],
+   "aprobaciones": {
+    "G1": {
+     "fecha": "2025-06-01",
+     "rol": "Unidad técnica"
+    },
+    "G2": {
+     "fecha": "2025-08-01",
+     "rol": "Unidad técnica"
+    },
+    "G3": {
+     "fecha": "2025-11-01",
+     "rol": "Comité de inversión"
+    },
+    "G4": {
+     "fecha": "2025-12-01",
+     "rol": "Comité de inversión"
+    },
+    "G5": {
+     "fecha": "2026-02-02",
+     "rol": "Supervisión"
+    },
+    "G6": {
+     "fecha": "2026-05-12",
+     "rol": "Supervisión"
+    }
+   },
+   "hitos": [
+    {
+     "nombre": "Conformación de subrasante",
+     "programado": "2026-03-01",
+     "real": "2026-03-05"
+    },
+    {
+     "nombre": "Colocación de material selecto",
+     "programado": "2026-04-20",
+     "real": "2026-05-06"
+    }
+   ],
+   "lecciones": [
+    "El banco de material previsto se agotó; identificar dos bancos en la etapa de perfil (lección ficticia)."
+   ],
+   "ficticio": true
+  }
+ ]
+}

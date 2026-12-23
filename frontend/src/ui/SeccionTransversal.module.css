@@ -1,0 +1,50 @@
+.dibujo {
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  background-color: var(--calcite-color-surface-1);
+  border-radius: var(--calcite-corner-radius-sm);
+}
+
+.grilla {
+  stroke: var(--calcite-color-border-2);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.eje {
+  stroke: var(--calcite-color-text-3);
+  stroke-width: 1px;
+  stroke-dasharray: 6 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.terreno {
+  fill: none;
+  stroke: var(--calcite-color-text-1);
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.movimiento {
+  fill: none;
+  stroke: var(--calcite-color-text-2);
+  stroke-width: 1.5px;
+  stroke-dasharray: 5 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.superficie {
+  fill: none;
+  stroke: var(--calcite-color-brand);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.balasto {
+  fill: var(--calcite-color-text-3);
+  opacity: 0.75;
+}

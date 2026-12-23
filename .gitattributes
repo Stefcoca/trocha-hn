@@ -1,0 +1,9 @@
+# Saltos de línea: el repo guarda LF; en Windows git convierte al hacer checkout si hace falta.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.tif binary
+*.pdf binary
+*.pt binary
+*.zip binary

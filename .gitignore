@@ -1,0 +1,76 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.pytest_cache/
+
+# Datos reales y estado local: NUNCA se versionan (solo la maqueta de data/sample y el catálogo)
+data/real/*
+!data/real/.gitkeep
+data/local/
+data/crudo/
+data/campo/
+data/compartida/
+data/manifiesto.json
+data/raw/
+data/processed/
+data/projects.geojson
+salidas/
+uploads/
+
+# Credenciales
+*.json.key
+credentials*.json
+
+# Visión por computador: datasets, corridas y pesos
+ml/datasets/
+ml/datos/
+ml/runs/
+*.pt
+*.onnx
+*.engine
+tests/_sin_datos_reales/
+
+# Documentos de terceros (PDF de manuales y pliegos): se leen en local, NO se suben (ver CLAUDE.md, regla 3)
+docs/Manuales/
+
+# Front nuevo (React): dependencias y build
+frontend/node_modules/
+frontend/dist/
+
+# Descargas manuales de la autora (límites, población...): datos, no documentación
+docs/shapefiles/
+
+# Sitio público (generado por sitio/build.mjs)
+sitio/dist/
+
+# Sitio público: derivados de data/real/ (decisión pendiente de la autora, regla 3; ver sitio/README.md)
+sitio/src/sheet.svg
+sitio/public/img/app-*.webp
+sitio/public/img/og-cover.png
+
+# Cachés y registros locales de herramientas (llevan el ID de la cuenta de Cloudflare, etc.)
+.cloudflare/
+.impeccable/questions/
+
+# Configuración local de herramientas y editores (no va al repo público)
+.mcp.json
+.vscode/
+.idea/
+.impeccable/
+.claude/settings.local.json
+PRODUCT.md
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Generado por scripts/publicar_api.py (puerta de publicacion, D12): nunca se versiona
+api/public/data/
+
+# API local (Worker): dependencias y estado de wrangler
+api/node_modules/
+api/.wrangler/
+
+# Notas locales que no se publican
+CLAUDE.local.md

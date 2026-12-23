@@ -1,0 +1,27 @@
+Trocha HN
+Copyright 2026 Stefany Coca
+
+Este producto incluye software desarrollado por la autora de Trocha HN,
+publicado bajo la licencia Apache 2.0 (ver LICENSE).
+
+Dependencias de terceros que NO se copian en este repositorio y conservan su propia licencia:
+
+- Esri Calcite Design System (@esri/calcite-components), usado por la interfaz en frontend/.
+  COPYRIGHT Esri - https://js.arcgis.com/5.0/LICENSE.txt
+  Licencia: Esri Master License Agreement (MLA); no es código abierto y la licencia Apache 2.0 de este
+  proyecto NO la cubre. El paquete permite usarlo y redistribuirlo sin modificarlo, cumpliendo el MLA y
+  conservando su aviso de copyright. Quien distribuya la interfaz construida debe incluir ese aviso y el
+  archivo THIRD-PARTY-NOTICES.md del paquete. Quien la use debe revisar las condiciones de cuenta de Esri.
+  Compatibilidad con este proyecto: sin confirmar por escrito con Esri.
+- Ultralytics YOLO (paquete ultralytics), usado solo por el pipeline opcional de visión en ml/.
+  Licencia: AGPL-3.0. Quien distribuya o sirva en red un producto que lo incluya debe cumplir AGPL-3.0
+  o tener una licencia comercial de Ultralytics.
+- Leaflet (BSD-2-Clause); react-leaflet (Hippocratic License 2.1, no aprobada por OSI); React (MIT) y demás paquetes listados en
+  requirements.txt y frontend/package.json, cada uno con su licencia.
+
+Datos de terceros: el repositorio no trae datos reales. Los datos que se descarguen con los scripts
+(OpenStreetMap: ODbL; GeoNames, WorldPop, Copernicus DEM y otros: ver data/catalog/datasets.yaml)
+conservan su licencia y exigen su atribución. La matriz INFORM Honduras no se redistribuye.
+
+Documentos normativos citados (Manual de Carreteras de Honduras, manuales de SIECA y COMITRAN/CEPAL,
+pliegos de la SIT): se citan por su título y edición; sus PDF no se incluyen en este repositorio.

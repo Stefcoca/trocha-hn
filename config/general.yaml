@@ -1,0 +1,40 @@
+# Parámetros generales de la red y del análisis espacial.
+# Convención de TODO config/: cada bloque o ítem lleva
+#   estado: supuesto | referenciado | decision_usuaria
+#   fuente: id de data/catalog/normativas.yaml (o null si no hay)
+#   nota:   explicación corta
+# "supuesto"      = valor puesto para que la maqueta funcione; VALIDAR antes de usar en decisiones.
+# "referenciado"  = el concepto viene del documento citado, pero el valor NO fue copiado ni verificado contra él.
+# "decision_usuaria" = no es técnico: lo decide quien administra el sistema.
+
+red:
+  longitud_tramo_m: 500
+  longitud_minima_cola_m: 125      # si el último pedazo mide menos, se une al tramo anterior
+  tolerancia_union_m: 30           # distancia máxima para considerar que un ramal se une a otra carretera
+  crs_metrico: "EPSG:32616"        # WGS 84 / UTM zona 16N (cubre Honduras al oeste de 84°W)
+  origen:                          # nodo "destino" de la red (mercado / cabecera). Define el árbol de dependencia.
+    nombre: "Lepaterique (cabecera, punto aproximado de OSM)"   # 2-dic-2026: ya no es la cabecera ficticia de la maqueta; ubicación a confirmar en campo
+    lon: -87.4699
+    lat: 14.0642
+  estado: decision_usuaria
+  fuente: null
+  nota: >
+    500 m es un compromiso entre detalle y ruido. Inspección por video en Japón y el PCI (ASTM D6433)
+    trabajan con unidades de muestra más cortas; redes rurales suelen gestionarse por tramos de 0.5 a 1 km.
+    Cambiar aquí y volver a arrancar: los tramos se recalculan solos.
+
+impacto:
+  radio_influencia_m: 2000         # una comunidad se asigna al tramo más cercano si está a menos de esto
+  radio_servicios_m: 1000          # escuelas / centros de salud contados "sobre" el tramo
+  estado: supuesto
+  fuente: null
+  nota: >
+    2 km ≈ 30 min a pie. El indicador ODS 9.1.1 (Índice de Acceso Rural) usa 2 km a un camino transitable
+    todo el año; se adopta ese orden de magnitud. Ajustar según criterio del estudio.
+
+velocidades_kmh:                   # para tiempos de viaje por la red (accesibilidad)
+  pavimentada: {bueno: 60, regular: 45, malo: 30, muy_malo: 20, sin_dato: 40}
+  no_pavimentada: {bueno: 35, regular: 25, malo: 15, muy_malo: 8, sin_dato: 20}
+  estado: supuesto
+  fuente: null
+  nota: "Velocidades de operación ilustrativas por superficie y condición. Reemplazar con mediciones GPS propias."

@@ -1,0 +1,15 @@
+/* Base de toda la app (antes la daba FluentProvider): márgenes, fuente, tamaño, color y fondo. Los colores siguen el modo claro/oscuro porque
+   Calcite los define con light-dark() y AppTheme pone color-scheme en la raíz. */
+html,
+body,
+#raiz {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+  font-size: var(--calcite-font-size-relative-base);
+  color: var(--calcite-color-text-1);
+  background-color: var(--calcite-color-surface-1);
+}

@@ -1,0 +1,5 @@
+/* El color solo aparece si dice algo (advertencia, error): un aviso informativo va en gris, con los neutros del tema de Calcite. */
+.neutro {
+  --calcite-notice-background-color: var(--calcite-color-foreground-2);
+  --calcite-notice-border-color: var(--calcite-color-border-3);
+}

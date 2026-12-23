@@ -1,0 +1,71 @@
+# Perfil del terreno de un punto de estudio: cómo se muestrea el modelo de elevación (DEM) y con qué umbrales de pendiente se compara.
+#
+# ██ ES REFERENCIA, NO DECISIÓN ██  Los umbrales de pendiente marcan tramos donde un manual pide otra solución (emulsión, carrileras, límite de acceso a vados).
+# Se muestran junto con su fuente. NO eligen por sí solos un tratamiento: eso sigue siendo de reglas e ingeniería (config/tratamientos.yaml) y de la ingeniera.
+#
+# ██ LÍMITES DEL DATO ██  El perfil sale de un DEM (hoy el sintético de la maqueta; en datos reales, p. ej. Copernicus GLO-30 de unos 30 m). Un DEM de 30 m es
+# grueso para un camino angosto y tiene error vertical: el perfil es INDICATIVO y no sustituye una nivelación topográfica. El GPS de un celular tiene 5 a 10 m de error.
+
+muestreo:
+  paso_m: 25
+  ventana_suavizado_m: 100
+  umbral_ruido_desnivel_m: 3
+  estado: supuesto
+  fuente: null
+  nota: >
+    Valores de trabajo, NO tomados de ningún documento: se muestrea cada 25 m, se suaviza con una ventana de 100 m para quitar el ruido del DEM y se ignoran
+    variaciones de menos de 3 m al sumar el desnivel. Hay que ajustarlos a la resolución del DEM real que se use (con un DEM de 30 m, una ventana de 100 a 150 m es razonable).
+
+dem:
+  preferencia: [gem15_dtm, dem]
+  estado: supuesto
+  fuente: null
+  nota: >
+    Qué DEM se lee, en orden: `gem15_dtm` = real/dem_gem15/dem_dtm.tif (GEM-15 v1.1, terreno, 15 m, EXPERIMENTAL; lo escribe `scripts/adquirir.py --solo gem15_dem`) y `dem` = el primer GeoTIFF de
+    real/dem/ (Copernicus GLO-30, superficie con copas de árboles, 30 m). Se usa el primero que exista, ENTERO: no se mezclan los dos dentro de un perfil ni se rellena un hueco de uno con el otro
+    (donde el DEM no tiene dato queda «sin dato»). Quitar `gem15_dtm` de la lista devuelve la app a GLO-30. Si no hay ninguno se usa el DEM sintético de la maqueta. Licencia y datum
+    de GEM-15 siguen en VERIFICAR (ver su FUENTE.json). Origen del orden: la autora pidió el 17-dic-2026 usar el DTM para alturas y secciones, tras validarlo contra ICESat-2 ATL08 en
+    Lepaterique (sesgo +0,4 m y error medio 2,3 m, frente a +3,9 m y 5,4 m de GLO-30; 5 813 segmentos con filtros supuestos). Aplicarlo también a la pendiente es criterio mío: la
+    pendiente casi no cambia entre los dos modelos (mediana 1,0 pp por tramo) y el DTM la acierta algo mejor (acuerdo con ICESat-2 en el umbral de 10 %: 91,4 % frente a 88,2 %).
+
+discrepancia:
+  tolerancia_pp: 3
+  paso_m: 15
+  ventana_m: 90
+  largo_minimo_m: 50
+  estado: supuesto
+  fuente: null
+  nota: >
+    Cuánto pueden diferir en pendiente los dos modelos de elevación (GEM-15 DTM y Copernicus GLO-30) antes de marcar un tramo «revisar en campo». Valores de trabajo, NO tomados de
+    ningún documento: la pendiente se mide entre puntos separados `ventana_m` (90 m, la escala con que se validó contra ICESat-2) sobre el eje del tramo, muestreado cada `paso_m`;
+    la discrepancia del tramo es la media de |pendiente DTM − pendiente GLO-30| en sus ventanas, en puntos porcentuales (pp). Pasa `tolerancia_pp` (3 pp) → «revisar en campo». Un tramo
+    más corto que la ventana se mide de punta a punta; y uno más corto que `largo_minimo_m` (50 m, unos 3 píxeles de 15 m) se mide pero NO se marca: sale «tramo muy corto», porque con tan
+    pocos píxeles la diferencia es ruido del modelo y no una pendiente distinta. La marca NO dice cuál modelo acierta: dice que los dos no coinciden y que la verdad la da una nivelación o el GPS en el sitio.
+    No hay verdad de campo: la tolerancia hay que ajustarla con las primeras mediciones. Lo calcula app/terrain/discrepancia.py (API /api/terreno/discrepancia).
+
+hidrologia:
+  umbral_drenaje_km2: 0.1
+  estado: supuesto
+  fuente: null
+  nota: >
+    Valor de trabajo, NO tomado de ningún documento: una celda se considera cauce si recibe agua de 0,1 km² (10 ha) o más. Con un DEM de 30 m, umbrales de 0,1 a 1 km²
+    son los usuales para empezar el cauce; uno menor llena el mapa de cauces falsos y uno mayor deja fuera quebradas pequeñas como las que cruzan un camino rural.
+    Hay que ajustarlo comparando con los cauces mapeados en campo. Lo usa app/terrain/hidrologia.py (área aportante y altura sobre el drenaje, HAND).
+
+umbrales:
+  - id: emulsion_carrileras
+    nombre: "Emulsión asfáltica y carrileras de concreto en caminos de tierra"
+    pendiente_pct: 10
+    criterio: "mayor de"
+    estado: referenciado
+    fuente: sieca_mantenimiento
+    referencia: "SIECA, Manual Centroamericano de Mantenimiento de Carreteras, ed. 2023: sección 209.01 (estabilización con emulsión: «pendientes mayores al 10 %», pág. 90 impresa, PDF 92) y sección 210.01 (carrileras de concreto: «pendientes verticales mayores al 10 %», pág. 92 impresa, PDF 94); docs/08, sección 12"
+    nota: "Es el umbral que usa el manual regional para pasar de la conformación común a emulsión o a carrileras de concreto. La edición de 2010 no se leyó para este punto."
+  - id: acceso_vado
+    nombre: "Pendiente de los accesos a un vado"
+    pendiente_pct: 12
+    criterio: "máximo usual"
+    estado: referenciado
+    fuente: hn_manual_carreteras
+    referencia: "Manual de Carreteras de Honduras, Tomo 6, Capítulo I, sección de vados, pág. 315 (PDF 325): los cortes de acceso al cruce tienen pendiente «usualmente del 12 % como máximo»; docs/08, sección 21"
+    nota: "Aplica a los accesos de un cruce de bajo calado, no a todo el camino. Se incluye como referencia para detectar tramos muy empinados."

@@ -1,0 +1,74 @@
+# Catálogo de tratamientos y reglas condición → tratamiento.
+#
+# ██ COSTOS ILUSTRATIVOS ██  Los costos unitarios en lempiras (HNL) son números de relleno para que la
+# maqueta calcule. NO provienen de ninguna fuente hondureña. Antes de usar el sistema para decidir,
+# reemplazarlos con: fichas de costos unitarios de la SIT, contratos recientes publicados en
+# HonduCompras/ONCAE, o presupuestos propios. Ver docs/02_CATALOGO_DATOS.md (dataset "costos_unitarios").
+
+moneda: HNL
+anio_base_costos: 2026
+
+tratamientos:
+  # ---- Pavimentada ----
+  - {id: pav_rutinario,      superficie: pavimentada,    nombre: "Mantenimiento rutinario",                 unidad: km,     costo_unitario: 60000,    tipo_obra: mantenimiento,  estado: supuesto, fuente: null}
+  - {id: pav_sello_grietas,  superficie: pavimentada,    nombre: "Sellado de grietas",                      unidad: km,     costo_unitario: 180000,   tipo_obra: mantenimiento,  estado: supuesto, fuente: null}
+  - {id: pav_bacheo,         superficie: pavimentada,    nombre: "Bacheo",                                  unidad: m2,     costo_unitario: 650,      tipo_obra: mantenimiento,  estado: supuesto, fuente: null}
+  - {id: pav_recapeo,        superficie: pavimentada,    nombre: "Recapeo / sobrecarpeta asfáltica",        unidad: km,     costo_unitario: 4500000,  tipo_obra: rehabilitacion, estado: supuesto, fuente: null}
+  - {id: pav_rehabilitacion, superficie: pavimentada,    nombre: "Rehabilitación estructural",              unidad: km,     costo_unitario: 9000000,  tipo_obra: rehabilitacion, estado: supuesto, fuente: null}
+  - {id: pav_reconstruccion, superficie: pavimentada,    nombre: "Reconstrucción",                          unidad: km,     costo_unitario: 16000000, tipo_obra: mejoramiento,   estado: supuesto, fuente: null}
+  # ---- No pavimentada ----
+  - {id: np_rutinario,       superficie: no_pavimentada, nombre: "Mantenimiento rutinario (chapeo, limpieza)", unidad: km,  costo_unitario: 25000,    tipo_obra: mantenimiento,  estado: supuesto, fuente: null}
+  - {id: np_reconformacion,  superficie: no_pavimentada, nombre: "Reconformación / perfilado con motoniveladora", unidad: km, costo_unitario: 60000,  tipo_obra: mantenimiento,  estado: supuesto, fuente: null, nota: "SIT (LPR-SIT-108-2022) lo llama «conformación de carretera balastada»: se paga por km terminado e incluye escarificar hasta 10 cm, compactar al 95 % (AASHTO T-99), bombeo de 3 a 5 % y reconformar las cunetas. Solo aplica si queda material selecto remanente. No usa «conformación I y II»."}
+  - {id: np_regravado,       superficie: no_pavimentada, nombre: "Regravado / balastado (material selecto)", unidad: km,    costo_unitario: 550000,   tipo_obra: mantenimiento,  estado: supuesto, fuente: null, nota: "SIT (LPR-SIT-108-2022): «material selecto balastado» se paga por m3 de capa terminada (15 cm; mínimo 10 cm compactados) más «acarreo de material selecto» por m3-km (factor de abundamiento máximo 1.35). Tramos de balasto menores de 500 m se pagan como «material selecto bacheo». El costo por km depende del ancho y de la distancia de acarreo. Referencia regional (SIECA 2023, sección 203): el balasto lleva LL de 35 como máximo, IP de 5 a 11 y menos de 18 % que pasa el tamiz N° 200; no coincide con la SIT 2022 (IP de 6 a 12 y 5 a 15 % de finos). Falta decidir cuál rige (docs/09, T16). El Tomo 5 (1996) pide IP de 6 a 9 y CBR mayor de 25: son tres criterios distintos (docs/08 §17)."}
+  - {id: np_estabilizacion,  superficie: no_pavimentada, nombre: "Estabilización de la capa de rodadura",   unidad: km,     costo_unitario: 1800000,  tipo_obra: rehabilitacion, estado: supuesto, fuente: null}
+  - {id: np_mejoramiento,    superficie: no_pavimentada, nombre: "Mejoramiento integral (calzada + drenaje)", unidad: km,   costo_unitario: 3500000,  tipo_obra: mejoramiento,   estado: supuesto, fuente: null}
+  # ---- Complementarios (cualquier superficie) ----
+  - {id: cunetas,            superficie: cualquiera,     nombre: "Construcción / reconformación de cunetas", unidad: km,    costo_unitario: 250000,   tipo_obra: mantenimiento,  estado: supuesto, fuente: null}
+  - {id: alcantarilla,       superficie: cualquiera,     nombre: "Alcantarilla (tubería + cabezales)",      unidad: unidad, costo_unitario: 180000,   tipo_obra: rehabilitacion, estado: supuesto, fuente: null}
+
+# Reglas de ingeniería (NO es aprendizaje automático). Se evalúan en orden; gana la PRIMERA que se cumple.
+# Condiciones disponibles dentro de "si" (todas deben cumplirse):
+#   indice_max / indice_min                      -> sobre el índice de condición del tramo
+#   dano: {tipos: [...], severidad_min: baja|media|alta, extension_min_pct: n}
+#   atributo: {campo: nombre, menor_que: n | mayor_que: n}
+#   o: [ {..}, {..} ]                            -> basta con que se cumpla una de las alternativas
+reglas_principales:
+  estado: supuesto
+  fuente: sieca_mantenimiento
+  nota: >
+    Lógica general de mantenimiento vial (rutinario → periódico → rehabilitación → reconstrucción) descrita en
+    manuales de mantenimiento; los umbrales numéricos son supuestos de la maqueta. Validar con el Manual
+    Centroamericano de Mantenimiento de Carreteras y el Manual de Carreteras de Honduras (Tomo 4).
+  pavimentada:
+    - {id: P1, si: {indice_max: 25},                                                         tratamiento: pav_reconstruccion}
+    - {id: P2, si: {indice_max: 45},                                                         tratamiento: pav_rehabilitacion}
+    - {id: P3, si: {o: [{indice_max: 65}, {dano: {tipos: [piel_cocodrilo], extension_min_pct: 20}}]}, tratamiento: pav_recapeo}
+    - {id: P4, si: {dano: {tipos: [bache], extension_min_pct: 0.5}},                         tratamiento: pav_bacheo}
+    - {id: P5, si: {dano: {tipos: [grieta_longitudinal, grieta_transversal], extension_min_pct: 5}}, tratamiento: pav_sello_grietas}
+    - {id: P6, si: {},                                                                       tratamiento: pav_rutinario}
+  no_pavimentada:
+    - {id: N1, si: {indice_max: 25},                                                         tratamiento: np_mejoramiento}
+    - {id: N2, si: {o: [{dano: {tipos: [erosion], severidad_min: alta, extension_min_pct: 15}}, {indice_max: 35}]}, tratamiento: np_estabilizacion}
+    - {id: N3, si: {o: [{atributo: {campo: espesor_grava_cm, menor_que: 5}}, {dano: {tipos: [perdida_grava], severidad_min: media, extension_min_pct: 20}}, {indice_max: 50}]}, tratamiento: np_regravado}
+    - {id: N4, si: {o: [{indice_max: 75}, {dano: {tipos: [corrugacion, seccion_transversal, bache, ahuellamiento], extension_min_pct: 10}}]}, tratamiento: np_reconformacion}
+    - {id: N5, si: {},                                                                       tratamiento: np_rutinario}
+
+# Complementarias: se evalúan TODAS y se suman al tratamiento principal.
+reglas_complementarias:
+  estado: supuesto
+  fuente: sieca_hidrologia
+  nota: "El drenaje es la causa principal de deterioro en caminos no pavimentados; umbrales supuestos."
+  reglas:
+    - {id: C1, si: {dano: {tipos: [drenaje_deficiente], severidad_min: media, extension_min_pct: 10}}, tratamiento: cunetas, cantidad: longitud_km, excepto_principal: [np_mejoramiento, pav_reconstruccion]}
+    - {id: C2, si: {atributo: {campo: alcantarillas_requeridas, mayor_que: 0}},              tratamiento: alcantarilla, cantidad: atributo:alcantarillas_requeridas}
+
+# Cómo se convierte cada unidad en cantidad:
+#   km     -> longitud del tramo en km
+#   m2     -> longitud × ancho × (extensión % del daño que disparó la regla)
+#   unidad -> número indicado en la inspección
+ancho_por_defecto_m:
+  pavimentada: 6.5
+  no_pavimentada: 5.0
+  estado: supuesto
+  fuente: sieca_diseno_geometrico
+  nota: "Solo se usa si la red no trae el ancho. Tomar el ancho real del inventario vial. Referencia: el pliego LPR-SIT-108-2022 fija el ancho de la superficie de rodadura del balasto entre 4.00 y 7.00 m (y por sus cantidades parece usar 6 m: es una inferencia, VERIFICAR); el valor de 5.0 m sigue siendo un supuesto dentro de ese rango."

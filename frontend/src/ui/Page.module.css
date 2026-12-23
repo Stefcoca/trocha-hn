@@ -1,0 +1,60 @@
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: var(--calcite-spacing-md);
+}
+
+.contenido {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--calcite-spacing-lg);
+  row-gap: 2px;
+  align-items: baseline;
+}
+
+.titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--calcite-spacing-xxs);
+}
+
+/* El h1 del navegador trae márgenes de ~13 px arriba y abajo: sin quitarlos, la fila del título mide el doble y empuja el mapa fuera de la pantalla. */
+.rotulo {
+  margin: 0;
+  font-weight: var(--calcite-font-weight-semibold);
+}
+
+.rotuloGrande {
+  font-size: var(--calcite-font-size-xl);
+  line-height: var(--calcite-font-line-height-xl);
+}
+
+.rotuloPequeno {
+  font-size: var(--calcite-font-size-md);
+  line-height: var(--calcite-font-line-height-lg);
+}
+
+.descripcion {
+  max-width: 380px;
+  margin: 0;
+  padding: var(--calcite-spacing-md);
+  font-size: var(--calcite-font-size-relative-base);
+}
+
+/* Contenedor pequeño con el título, que va delante de los paneles que flotan sobre el mapa o en la columna lateral. */
+.panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--calcite-spacing-md);
+  padding: var(--calcite-spacing-xxs) var(--calcite-spacing-md);
+  background-color: var(--calcite-color-foreground-1);
+  border-radius: var(--calcite-corner-radius-sm);
+  box-shadow: var(--calcite-shadow-md);
+}

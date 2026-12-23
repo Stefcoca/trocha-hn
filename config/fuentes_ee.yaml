@@ -1,0 +1,42 @@
+# Capas de Google Earth Engine que usa el adaptador `ee_cobertura` (docs/20 §5b). Se declaran aquí y no en el código.
+#
+# ██ La app NUNCA llama a Earth Engine en vivo ██ Solo `scripts/adquirir.py` consulta, una vez, y deja el resultado en real/cobertura_via/.
+# ██ Costo cero ██ Nivel Community (150 EECU-h/mes, sin facturación). Uso NO comercial: lo que salga de aquí lleva `uso: no_comercial` en su FUENTE.json.
+# Los criterios del lugar (ancho del entorno, umbral de copa, año de inicio de la pérdida) NO van aquí: van en municipio.yaml → fuentes → ee_cobertura, cada uno con su estado y fuente.
+
+capas:
+  worldcover_v200:
+    id_ee: ESA/WorldCover/v200
+    tipo: coleccion_imagenes        # una colección de una sola imagen (2021); se toma first()
+    banda: Map
+    escala_m: 10
+    reductor: frecuencia_de_clases  # ee.Reducer.frequencyHistogram: cuenta de píxeles por clase dentro del entorno de la vía
+    clases:                         # leyenda leída de las propiedades Map_class_values / Map_class_names de la propia imagen en Earth Engine (18-dic-2026)
+      10: arbolado
+      20: matorral
+      30: pastizal
+      40: cultivo
+      50: construido
+      60: suelo_desnudo
+      70: nieve_hielo
+      80: agua_permanente
+      90: humedal
+      95: manglar
+      100: musgo_liquenes
+    estado: supuesto
+    fuente: null
+    nota: >
+      El ID y la banda se confirmaron contra el catálogo de Earth Engine el 18-dic-2026. Es una clasificación de 2021 a 10 m: una sola fecha, sin cambio en el tiempo. Tiende a subestimar el cultivo
+      de pequeños productores (parcelas menores que el píxel o bajo copa), así que «cultivo» y «pastizal» se leen con cautela. Licencia y atribución exactas: VERIFICAR contra el catálogo antes de publicar nada.
+
+  hansen_perdida_forestal:
+    id_ee: UMD/hansen/global_forest_change_2025_v1_13
+    tipo: imagen
+    bandas: [treecover2000, lossyear]
+    escala_m: 30
+    reductor: suma_de_pixeles       # ee.Reducer.sum sobre bandas 0/1 (copa ≥ umbral; pérdida desde el año pedido) y un conteo
+    estado: supuesto
+    fuente: null
+    nota: >
+      Es la versión vigente (la 2024_v1_12 aparece deprecada en el catálogo). `lossyear` va de 1 a 25 (2001–2025) y 0 = sin pérdida. La pérdida es de COBERTURA ARBÓREA en general (tala, incendio, plaga, cultivo, derrumbe):
+      el dato no dice la causa. Un pico en un año es un hecho a explicar con trabajo de campo, no una conclusión. Licencia y atribución exactas: VERIFICAR contra el catálogo antes de publicar nada.

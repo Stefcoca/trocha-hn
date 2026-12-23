@@ -1,0 +1,101 @@
+# Secciones típicas (corte transversal) de un camino no pavimentado puestas sobre el terreno del DEM, para ver cómo quedaría cada escenario.
+#
+# ██ ES UNA SIMULACIÓN PARA DECIDIR, NO UN DISEÑO ██  La ingeniera responsable fija la rasante, los taludes y las cunetas con topografía y estudio de suelos.
+# Lo que se muestra es el ORDEN DE MAGNITUD: cuánto ensancharía, cortaría o rellenaría el camino, y cuánta franja ocuparía, si se llevara a la sección del Manual.
+#
+# ██ LÍMITES DEL DATO ██  El terreno sale de un DEM (hoy Copernicus GLO-30, píxel de unos 31 m). La sección mide menos de 20 m de ancho: el DEM NO resuelve el terreno a esa
+# escala. La pendiente transversal que sale es un promedio de varias decenas de metros; un corte real puede ser muy distinto. Se dice en pantalla.
+#
+# QUÉ NO HACE: no usa la pendiente longitudinal (la rasante se pone a la altura del terreno en el eje de cada estación), no calcula costos ni modela lluvia o
+# erosión, y no distingue la superficie actual del camino (no se conoce su ancho hoy: falta levantarlo en campo). Tampoco decide qué escenario conviene.
+
+# Cada medida de las dos secciones está leída de la imagen del Manual (Tomo 3, cap. I, gráfico 3-I-11, pág. PDF 48; verificada 2026-11-13). El manual da carril, hombro,
+# bombeo (como rango), cuneta y retiro. NO da la profundidad de la cuneta ni los taludes: esos van en `supuestos` y se dicen como tales.
+secciones:
+  - id: penetracion
+    nombre: "Acceso o penetración (balastro o tierra)"
+    carriles: 2
+    carril_m: 2.00
+    hombro_m: 0.70
+    bombeo_pct_rango: [4, 5]
+    pendiente_hombro_pct: 5
+    cuneta_ancho_m: 2.00
+    retiro_m: 1.00
+    estado: referenciado
+    fuente: hn_manual_carreteras
+    referencia: "Manual de Carreteras de Honduras, Tomo 3, cap. I, gráfico 3-I-11, pág. PDF 48: acceso o penetración (balastro o tierra), carriles 2 × 2.00 m (4–5 %), hombros 0.70 m (5 %), cuneta 2.00 m, retiro mínimo 1.00 m"
+    nota: "Qué mide exactamente el «2.00» de la cuneta (ancho total o de fondo) POR CONFIRMAR en la imagen; aquí se toma como ancho total de la franja de cuneta. Manual de 1996: confirmar vigencia."
+  - id: vecinal
+    nombre: "Vecinal (balastro)"
+    carriles: 2
+    carril_m: 2.75
+    hombro_m: 0.75
+    bombeo_pct_rango: [4, 5]
+    pendiente_hombro_pct: 5
+    cuneta_ancho_m: 2.00
+    retiro_m: 1.00
+    estado: referenciado
+    fuente: hn_manual_carreteras
+    referencia: "Manual de Carreteras de Honduras, Tomo 3, cap. I, gráfico 3-I-11, pág. PDF 48: vecinales balastro, carriles 2 × 2.75 m (4–5 %), hombros 0.75 m (5 %), cuneta 2.00 m, retiro mínimo 1.00 m"
+    nota: "Misma observación sobre el «2.00» de la cuneta. El Manual (Tomo 3, pág. PDF 46) clasifica como vecinal a los caminos de 150 a 1,000 vehículos por día; sin conteo de tránsito, qué sección corresponde a cada tramo es decisión de la ingeniera."
+
+# Los escenarios que se comparan sobre el mismo terreno. Son combinaciones elegidas para ver la diferencia entre secciones y entre dejar la superficie de tierra o balastarla.
+escenarios:
+  - id: penetracion_tierra
+    nombre: "Acceso o penetración, de tierra"
+    seccion: penetracion
+    balasto_cm: 0
+    estado: supuesto
+    fuente: null
+    nota: "Combinación elegida para comparar; el Manual admite «balastro o tierra» en esta sección."
+  - id: penetracion_balasto
+    nombre: "Acceso o penetración, con balasto"
+    seccion: penetracion
+    balasto_cm: 15
+    estado: supuesto
+    fuente: null
+    nota: "Capa de balasto de 15 cm: es el espesor con que la SIT paga el «material selecto balastado» (mínimo 10 cm compactados), según las notas de config/tratamientos.yaml (np_regravado). No viene de este manual."
+  - id: vecinal_balasto
+    nombre: "Vecinal, con balasto"
+    seccion: vecinal
+    balasto_cm: 15
+    estado: supuesto
+    fuente: null
+    nota: "Misma capa de 15 cm sobre la sección vecinal, más ancha."
+
+# Lo que el Manual NO da y hubo que elegir. Todo se puede cambiar aquí y el cálculo se rehace; ninguno está validado.
+supuestos:
+  bombeo_pct:
+    valor: 4.5
+    estado: supuesto
+    fuente: null
+    nota: "Dentro del rango de 4 a 5 % que da el gráfico 3-I-11 para estos carriles; el valor exacto es una elección. La SIT habla de bombeo de 3 a 5 % en la conformación (config/tratamientos.yaml)."
+  cuneta:
+    profundidad_m: 0.40
+    talud_lado_via_hv: 3.0
+    estado: supuesto
+    fuente: null
+    nota: "Forma tomada de la lámina de cuneta del Tomo 7 (hoja 13/62, pág. PDF 17): profundidad de 30 a 50 cm, lado de la vía a 3 horizontal : 1 vertical, lado del corte a 1 : 2. Esa lámina es de cuneta REVESTIDA; aquí se usa solo como referencia de forma para una cuneta de tierra. La profundidad de 0.40 m es una elección dentro del rango. El Manual pide (Tomo 3, pág. 88) que las paredes no pasen de 1:4."
+  taludes:
+    corte_hv: 0.5
+    relleno_hv: 1.5
+    estado: supuesto
+    fuente: null
+    nota: "Horizontal por vertical. El corte a 0.5:1 (1:2) repite el lado del corte de la cuneta del Tomo 7; el relleno a 1.5:1 es un valor de uso común. Los gráficos del Manual (Tomo 3, págs. PDF 47–48) dicen que los taludes de corte y relleno deben confirmarse con estudio de suelos, geológico y respuesta ambiental: ESTOS NO SON ESE ESTUDIO. Un talud de corte en suelo blando o roca fracturada es otro."
+  rasante:
+    regla: "terreno_en_el_eje"
+    estado: supuesto
+    fuente: null
+    nota: "La superficie terminada se pone a la altura del terreno en el eje de cada estación (movimiento de tierra mínimo en la sección). La rasante real la fija el diseño longitudinal, con la pendiente del camino y el drenaje, que aquí no se modelan."
+  cuneta_por_lado:
+    regla: "solo_en_corte"
+    estado: supuesto
+    fuente: null
+    nota: "La cuneta se pone en el lado donde el camino queda en corte (el terreno queda más alto que el borde del hombro); en el lado en relleno no hay cuneta."
+  muestreo:
+    semiancho_m: 25
+    paso_m: 2.5
+    estacion_cada_m: 50
+    estado: supuesto
+    fuente: null
+    nota: "Se toma el perfil del terreno 25 m a cada lado del eje, cada 2.5 m, y una estación cada 50 m a lo largo del tramo para estimar el volumen. Con un DEM de 31 m son pocos puntos independientes: el resultado es indicativo."

@@ -1,0 +1,44 @@
+# Mantenimiento como ciclo: régimen de cada tratamiento, cada cuántos años se repite y presupuesto anual de conservación.
+#
+# ██ PENDIENTE DE LA INGENIERA ██  Los ciclos (`ciclo_anios`) y la clasificación de varios tratamientos son VALORES DE RELLENO
+# para que la maqueta calcule. NO vienen de ningún documento de la SIT. Resolverlos: docs/09_PENDIENTES_Y_PASOS_PC.md, pasos P1 a P4.
+#
+# Base conceptual (Manual de Carreteras, Tomo 4, cap. II, pp. 4 a 7):
+#   - MANTENIMIENTO RUTINARIO: se repite una o más veces cada año (drenajes, maleza, bacheo, perfilado o conformación...).
+#   - MANTENIMIENTO PERIÓDICO: se repite una vez cada "n" años (sellos, reconstrucción de la superficie de rodamiento,
+#     escarificado y perfilado...).
+#   - REHABILITACIÓN / RECONSTRUCCIÓN / MEJORAMIENTO: obras de capital; el manual NO considera el mejoramiento como conservación.
+#   - MANTENIMIENTO DIFERIDO: lo que debió hacerse y no se hizo.
+#   - Manual Centroamericano de Mantenimiento (SIECA, ediciones 2010 y 2023; docs/08 §12 y §14): rutinario = «se repiten una o más veces al año»;
+#     periódico = «generalmente de más de un año de intervalo». NO da años por tratamiento: deja la frecuencia al contratista.
+
+presupuesto:
+  anual_conservacion_hnl: 6000000
+  estado: decision_usuaria
+  fuente: null
+  nota: "Monto de ejemplo para el plan anual de conservación. Es independiente del presupuesto de inversión de priorizacion.yaml."
+
+sin_historial:
+  estado: supuesto
+  fuente: hn_manual_carreteras
+  nota: >
+    No hay historial de mantenimiento por tramo. Se asume que TODO tratamiento recomendado hoy está VENCIDO este año
+    (mantenimiento diferido). Con historial real (fecha de la última intervención) se podría calcular cuándo toca cada
+    tramo. PENDIENTE: dataset de historial de mantenimiento (docs/09, paso D4).
+
+# Clasificación de cada tratamiento PRINCIPAL de config/tratamientos.yaml (los complementarios —cunetas, alcantarillas—
+# se suman al costo del tramo pero no cambian su régimen).
+# `regimen`: rutinario | periodico | rehabilitacion | reconstruccion | mejoramiento
+# `ciclo_anios`: cada cuántos años se repite (1 = anual). Solo aplica a rutinario y periódico; las obras de capital no tienen ciclo.
+tratamientos:
+  - {id: pav_rutinario,      regimen: rutinario,      ciclo_anios: 1, estado: supuesto, fuente: hn_manual_carreteras, nota: "Régimen según Tomo 4 cap. II. Ciclo: relleno."}
+  - {id: pav_sello_grietas,  regimen: rutinario,      ciclo_anios: 2, estado: supuesto, fuente: hn_manual_carreteras, nota: "El manual lista el sellado de fisuras y grietas entre las tareas de rutina. Ciclo: relleno. PENDIENTE: ciclo real."}
+  - {id: pav_bacheo,         regimen: rutinario,      ciclo_anios: 1, estado: supuesto, fuente: hn_manual_carreteras, nota: "El manual lista el bacheo superficial y profundo entre las tareas de rutina. Ciclo: relleno."}
+  - {id: pav_recapeo,        regimen: periodico,      ciclo_anios: 8, estado: supuesto, fuente: hn_manual_carreteras, nota: "Riegos, sellos y tratamientos bituminosos son periódicos según el manual. Ciclo: relleno. PENDIENTE: ciclo real y si una sobrecarpeta se considera periódica o rehabilitación."}
+  - {id: pav_rehabilitacion, regimen: rehabilitacion, ciclo_anios: null, estado: supuesto, fuente: hn_manual_carreteras, nota: "Obra de capital (Tomo 4 cap. II: rehabilitación)."}
+  - {id: pav_reconstruccion, regimen: reconstruccion, ciclo_anios: null, estado: supuesto, fuente: hn_manual_carreteras, nota: "Obra de capital (Tomo 4 cap. II: reconstrucción)."}
+  - {id: np_rutinario,       regimen: rutinario,      ciclo_anios: 1, estado: supuesto, fuente: hn_manual_carreteras, nota: "Chapeo y limpieza de drenajes y servidumbre. Ciclo: relleno."}
+  - {id: np_reconformacion,  regimen: rutinario,      ciclo_anios: 1, estado: supuesto, fuente: hn_manual_carreteras, nota: "El manual lista el 'perfilado o conformación de la superficie de rodamiento' entre las tareas de rutina, y 'escarificado, remoción y perfilado' entre las periódicas. PENDIENTE: definir qué incluyen conformación I y II y si cada una es rutinaria o periódica. SIECA (2010 y 2023) pone el «reperfilado en carreteras de tierra» entre las tareas rutinarias; el ciclo sigue siendo relleno. El Tomo 5 (1996) la llama «conformación de superficies no pavimentadas» (por km; escarificar 15 cm; bombeo de 3 a 6 %; 100 % del T-99) y no la clasifica por régimen (docs/08 §17)."}
+  - {id: np_regravado,       regimen: periodico,      ciclo_anios: 4, estado: supuesto, fuente: hn_manual_carreteras, nota: "El manual lista la 'reposición de material o balastado' entre las tareas de rutina; aquí se trata como periódica por su costo y frecuencia. DECISIÓN PENDIENTE de la ingeniera. Ciclo: relleno. CONTRASTE: SIECA (2010 y 2023) pone la «reposición de balasto en carreteras no pavimentadas» entre las obras PERIÓDICAS; las dos fuentes se contradicen y el estado sigue siendo supuesto. El «balastado» del Tomo 5 (por m3; IP de 6 a 9, CBR mayor de 25) tampoco trae régimen (docs/08 §17)."}
+  - {id: np_estabilizacion,  regimen: periodico,      ciclo_anios: 8, estado: supuesto, fuente: hn_manual_carreteras, nota: "Tratada como periódica por ser mejora progresiva de la superficie (Tomo 4 cap. I). Podría considerarse rehabilitación. Ciclo: relleno. PENDIENTE: vida útil real."}
+  - {id: np_mejoramiento,    regimen: mejoramiento,   ciclo_anios: null, estado: supuesto, fuente: hn_manual_carreteras, nota: "El manual no considera el mejoramiento como conservación."}

@@ -1,0 +1,18 @@
+# API local de Trocha HN. D12: por ahora NO se despliega. Este archivo existe para probarla en local (`npx wrangler dev`).
+name = "trocha-api-local"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+# Doble seguro contra un `wrangler deploy` accidental: sin subdominio workers.dev ni rutas, un despliegue no la deja accesible.
+# Quitarlo es una decisión de la autora (docs/20, D12), no un cambio de código.
+workers_dev = false
+preview_urls = false
+
+# Los archivos de ./public/data los deja scripts/publicar_api.py (carpeta ignorada por git; hoy solo publicado.json, vacío).
+# run_worker_first: TODA solicitud pasa por el Worker, que solo entrega lo que figura en publicado.json.
+# Probado el 16-dic-2026 con wrangler 4.160.0 (`npx wrangler@4.160.0 dev`): un archivo suelto en public/data que NO figura en
+# publicado.json responde 404, o sea que la opción funciona. Repetir la prueba si se cambia de versión de wrangler.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true

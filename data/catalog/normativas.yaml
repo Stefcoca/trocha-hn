@@ -1,0 +1,398 @@
+# MARCO NORMATIVO Y METODOLÓGICO (versión máquina). Versión legible: docs/03_NORMATIVAS_Y_METODOLOGIAS.md
+# (se genera con python scripts/render_docs.py).
+#
+# `verificacion` dice honestamente qué se comprobó al preparar esta base (nov-2026):
+#   encontrado_en_busqueda : el documento apareció en resultados de búsqueda web (título/URL/extracto).
+#                            NO se leyó el documento completo ni se confirmó su vigencia legal.
+#   conocimiento_general   : metodología ampliamente conocida; no comprobada en esta sesión.
+#   VERIFICAR              : no confirmado.
+# NINGÚN valor numérico de config/ fue copiado de estos documentos: la app solo cita en qué documento
+# debería apoyarse cada regla. Sustituir valores exige leer el documento.
+
+normativas:
+  # ---------------- Honduras: técnica vial ----------------
+  - id: hn_manual_carreteras
+    nombre: "Manual de Carreteras de Honduras (SOPTRAVI, diciembre 1996), 8 tomos"
+    ambito: Honduras
+    tipo: manual_tecnico
+    que_es: >
+      Manual nacional de carreteras en 8 tomos (listado confirmado en la página de la biblioteca del TSC):
+      1 Información general, administración y contratos; 2 Reconocimiento y trazado de caminos (incluye un capítulo
+      de geología y geotecnia de Honduras); 3 Instrucciones de diseño (incluye la clasificación legal de la red y
+      rangos de tránsito); 4 Diseño de pavimentos y mantenimiento de caminos (incluye caminos no pavimentados);
+      5 Especificaciones generales para la construcción; 6 Drenaje y puentes; 7 Planos de obra tipo; 8 Guía ambiental
+      para proyectos viales. Resumen de lo leído en docs/08_BORRADOR_TRATAMIENTOS_NO_PAVIMENTADOS.md.
+    uso_en_sistema: >
+      Reglas condición→tratamiento y estabilización de suelos (Tomo 4), clasificación vial por tránsito (Tomo 3),
+      ruta de trámite ambiental (Tomo 8), susceptibilidad geológica (Tomo 2, pendiente), integración con planos (Tomo 7).
+    donde: "Biblioteca virtual del Tribunal Superior de Cuentas: https://www.tsc.gob.hn/biblioteca/index.php/manuales/646-manual-de-carreteras"
+    verificacion: "encontrado_en_busqueda — LEÍDOS PARCIALMENTE: Tomo 4 (cap. caminos no pavimentados y anexo cal/cemento), Tomo 3 (clasificación y velocidades), Tomo 8 (índice y procedimiento de licencia) y Tomo 2 (índice y capítulo de geología, sin análisis). TAMBIÉN LEÍDOS PARCIALMENTE el 16-nov-2026 (PDF de la carpeta «Manual de carreteras» de la autora, fuera del repo): Tomo 5 (capítulo de especificaciones especiales de mantenimiento: conformación de superficies no pavimentadas, zonas inestables, balastado, limpieza y drenaje; secciones 307 y 308; subsección 703.04), Tomo 6 (sección 2, recurrencia de diseño; tipos de cunetas; partes del capítulo de alcantarillas; vados), Tomo 1 (solo índice y administración delegada) y Tomo 7 (índice y los planos 13 y 14: cunetas pavimentadas y vados). NO leído: el resto de esos cuatro tomos (en el Tomo 6, la hidráulica, los nomogramas de alcantarillas y los puentes). Los símbolos de desigualdad del escaneo salen como «#» o «$»: VERIFICAR donde importen. El capítulo de mantenimiento del Tomo 5 se declara «una guía para la redacción definitiva» de los pliegos. Detalle en docs/08, secciones 17 a 22. VIGENCIA: el pliego LPR-SIT-108-2022 (julio de 2022) rige la obra por las Especificaciones Generales del Tomo 5 (edición de diciembre de 1996, «hoy SIT») y cita el Manual de Carreteras de la SIT; falta confirmarlo para los tomos 3 y 4. VERIFICAR: símbolos de desigualdad, que el PDF escaneado muestra como '#'."
+    refleja: ["config/tratamientos.yaml: reglas_principales", "config/clasificacion_vial.yaml: rangos_tpd (Tomo 3)", "config/ambiente.yaml: tramites (Tomo 8)"]
+
+  - id: hn_ley_vias
+    nombre: "Ley de Vías de Comunicación Terrestre (Decreto 173)"
+    ambito: Honduras
+    tipo: ley
+    que_es: "Ley que regula planificación, construcción y conservación de vías y el derecho de vía. Citada como de 1959 en documentos de INVEST-H."
+    uso_en_sistema: "Derecho de vía en mejoramientos/ampliaciones; el corredor de 50 m del tamizaje NO es el derecho de vía legal."
+    donde: "Biblioteca virtual del TSC (leyes): https://www.tsc.gob.hn/biblioteca/index.php/leyes/84-ley-de-comunicacion-terrestre"
+    verificacion: "encontrado_en_busqueda — listada como Decreto 173 en la biblioteca del TSC. VERIFICAR año, reformas y anchos de derecho de vía."
+    refleja: ["config/ambiente.yaml: corredor_m (solo como advertencia)", "config/clasificacion_vial.yaml: rangos_tpd"]
+
+  - id: hn_sit_institucional
+    nombre: "Marco institucional vial: SIT (antes INSEP / SOPTRAVI); supresión del Fondo Vial e INVEST-H"
+    ambito: Honduras
+    tipo: institucional
+    que_es: >
+      La Secretaría de Infraestructura y Transporte (SIT) es el ente rector vial. Un acuerdo ejecutivo de la SIT de 2026
+      señala que el Fondo Vial fue suprimido, sus funciones de mantenimiento pasaron a INVEST-H y luego a la SIT.
+    uso_en_sistema: "Saber a quién pedir datos y con qué clasificación oficial alinear la red."
+    donde: "Acuerdo Ejecutivo SIT 0002-2026 (biblioteca TSC); sitio de la SIT (VERIFICAR URL)."
+    verificacion: "encontrado_en_busqueda — Acuerdo Ejecutivo SIT-0002-2026 en tsc.gob.hn. VERIFICAR decreto de creación de la SIT y estructura actual (hubo cambio de gobierno en 2026)."
+    refleja: []
+
+  # ---------------- Centroamérica: SIECA ----------------
+  - id: sieca_diseno_geometrico
+    nombre: "Manual Centroamericano de Normas para el Diseño Geométrico de Carreteras, con enfoque de gestión de riesgo y seguridad vial (SIECA, 3.ª ed., 2011)"
+    ambito: Centroamérica
+    tipo: manual_tecnico
+    que_es: "Norma regional de diseño geométrico (clasificación funcional, anchos, pendientes, radios)."
+    uso_en_sistema: "Anchos por defecto y clasificación de la red; criterios para el sistema de planos."
+    donde: "Catálogo de manuales técnicos de SIECA: https://www.sieca.int (sección conectividad regional → manuales técnicos)"
+    verificacion: "encontrado_en_busqueda — título y edición confirmados en varias fuentes. No se pudo abrir sieca.int desde el entorno de trabajo."
+    refleja: ["config/tratamientos.yaml: ancho_por_defecto_m"]
+
+  - id: sieca_mantenimiento
+    nombre: "Manual Centroamericano de Mantenimiento de Carreteras (SIECA; ediciones 2000 y 2010; versión con enfoque de reducción de riesgo de desastres, adaptación al cambio climático y seguridad vial aprobada por COMITRAN en dic-2023)"
+    ambito: Centroamérica
+    tipo: manual_tecnico
+    que_es: "Define actividades de mantenimiento rutinario y periódico, evaluación de condición y gestión del mantenimiento."
+    uso_en_sistema: "Base conceptual de las reglas de tratamiento, del catálogo de tratamientos y de los subindicadores de riesgo."
+    donde: "SIECA; ficha de la versión 2023 en CEPAL: https://www.cepal.org/es/publicaciones/81101-manual-centroamericano-mantenimiento-carreteras-enfoque-reduccion-riesgo"
+    verificacion: >
+      aportado_por_autora — LEÍDOS PARCIALMENTE (16-nov-2026) tres PDF de docs/Manuales/ (no se versionan): edición 2010 (334 págs.), edición 2023 de
+      SIECA (304 págs.) y la edición CEPAL de 2024 (312 págs., LC/MEX/TS.2024/18). Edición 2023: definiciones de rutinario y periódico, listas de
+      actividades, la sección 200 completa (caminos no pavimentados), extractos de la 800 (drenaje), anexos de alcantarillas y cunetas e indicador 200.03.
+      Edición 2010: solo definiciones, listas y extractos de 201 a 203. CEPAL: 201, 202 y el cuadro 203-1. NO leídos: secciones 300 a 700 y 900 a 1350,
+      gestión de riesgo, capítulo ambiental, el resto de anexos e indicadores. NO traen precios ni años de ciclo por tratamiento. VERIFICAR: cuál edición exige
+      hoy la SIT (el pliego LPR-SIT-108-2022 es anterior a la de 2023); la tabla 207-1, el pH de la mezcla suelo-cal y el espesor de las carrileras, cuyo texto
+      es contradictorio. Detalle en docs/08, secciones 12 a 14.
+    refleja: ["config/tratamientos.yaml: reglas_principales", "config/clima.yaml: subindicadores", "config/priorizacion.yaml: riesgo_climatico"]
+
+  - id: sieca_especificaciones
+    nombre: "Manual Centroamericano de Especificaciones para la Construcción de Carreteras y Puentes Regionales (SIECA, 2.ª ed., 2004)"
+    ambito: Centroamérica
+    tipo: especificaciones
+    que_es: "Especificaciones técnicas de construcción (materiales, ejecución, medición y pago)."
+    uso_en_sistema: "Definir partidas y unidades de pago del catálogo de tratamientos cuando se pase a costos reales."
+    donde: "Catálogo de SIECA."
+    verificacion: "encontrado_en_busqueda — figura en el catálogo de SIECA como 2.ª edición 2004. VERIFICAR si hay edición posterior."
+    refleja: ["config/tratamientos.yaml: tratamientos (unidades)"]
+
+  - id: sieca_hidrologia
+    nombre: "Manual de consideraciones técnicas hidrológicas e hidráulicas para la infraestructura vial en Centroamérica (SIECA)"
+    ambito: Centroamérica
+    tipo: manual_tecnico
+    que_es: "Criterios para estudios hidrológicos y diseño hidráulico de drenaje vial."
+    uso_en_sistema: "Reglas de drenaje (cunetas, alcantarillas), período de retorno de la lluvia de diseño."
+    donde: "SIECA: https://www.sieca.int/producto/manual-of-hydrological-and-hydraulic-technical-considerations-for-road-infrastructure-in-central-america"
+    verificacion: "encontrado_en_busqueda — existe ficha en sieca.int; también aparece un 'Manual Hidrológico e Hidráulico – Edición 2021'. VERIFICAR año y edición vigente."
+    refleja: ["config/tratamientos.yaml: reglas_complementarias"]
+
+  - id: sieca_otros
+    nombre: "Otros manuales SIECA: seguridad vial (2009), normas ambientales para diseño/construcción/mantenimiento de carreteras, diseño de pavimentos, geotecnia y consideraciones sísmicas (taludes), gestión del riesgo en puentes (2010)"
+    ambito: Centroamérica
+    tipo: manual_tecnico
+    que_es: "Serie de manuales regionales complementarios."
+    uso_en_sistema: "Referencia para ampliar reglas (seguridad vial, taludes) en fases posteriores."
+    donde: "Catálogo de SIECA."
+    verificacion: "encontrado_en_busqueda — títulos citados en el catálogo de SIECA y en tesis universitarias; años VERIFICAR."
+    refleja: []
+
+  # ---------------- Honduras: inversión pública ----------------
+  - id: sefin_guia_metodologica
+    nombre: "Guía Metodológica General para la Formulación y Evaluación de Programas y Proyectos de Inversión Pública (SEFIN/DGIP, 2.ª ed., 2015) y Normas Técnicas de Inversión Pública (Acuerdo 345-2025)"
+    ambito: Honduras
+    tipo: metodologia_oficial
+    que_es: >
+      Instrumentos del Sistema Nacional de Inversión Pública de Honduras (SNIPH): ciclo del proyecto, contenido del
+      perfil/prefactibilidad/factibilidad, evaluación económica, incorporación de gestión de riesgo ("blindaje de proyectos").
+    uso_en_sistema: "Estructura del ciclo y puertas; identificación de beneficiarios; tasa de descuento y B/C."
+    donde: "SEFIN: https://www.sefin.gob.hn (Normas Técnicas: /wp-content/uploads/2026/05/ACUERDO-345-2025-NORMAS-TECNICAS-DE-INVERSION-PUBLICA.pdf)"
+    verificacion: "encontrado_en_busqueda — ambos documentos aparecen (la guía 2015 en un repositorio del BCIE; las normas en sefin.gob.hn). No se leyeron: VERIFICAR nombres de etapas, requisitos y tasa social de descuento."
+    refleja: ["config/ciclo.yaml", "config/economia.yaml: tasa_descuento", "config/priorizacion.yaml: beneficiarios"]
+
+  # ---------------- Honduras: ambiente ----------------
+  - id: hn_ley_ambiente
+    nombre: "Ley General del Ambiente (Decreto 104-93) y Reglamento del SINEIA (Acuerdo Ejecutivo 008-2015, con reformas)"
+    ambito: Honduras
+    tipo: ley
+    que_es: "Marco del Sistema Nacional de Evaluación de Impacto Ambiental: licenciamiento, categorías, instrumentos."
+    uso_en_sistema: "Fundamenta que exista un tamizaje ambiental y una puerta de 'trámite ambiental resuelto'."
+    donde: "La Gaceta; copias en FAOLEX (faolex.fao.org) y biblioteca del TSC."
+    verificacion: "encontrado_en_busqueda — Reglamento SINEIA 008-2015 (La Gaceta 14-sep-2015) con reformas confirmadas. El número de decreto de la Ley General del Ambiente es conocimiento general (confianza alta) no confirmado en la búsqueda. En 2025–2026 hubo propuestas de reforma al licenciamiento: VERIFICAR texto vigente."
+    refleja: ["config/ciclo.yaml: requisito 'ambiental'"]
+
+  - id: sineia_tabla_categorizacion
+    nombre: "Tabla de Categorización Ambiental (Acuerdo Ministerial 705-2021)"
+    ambito: Honduras
+    tipo: reglamento
+    que_es: "Lista de actividades y su categoría ambiental según impacto y riesgo potencial; determina el trámite de licencia."
+    uso_en_sistema: "Es el documento que decide la categoría real. El tamizaje de la app solo levanta alertas y remite a esta tabla."
+    donde: "https://www.tsc.gob.hn/web/leyes/Acuerdo-Ministerial-705-2021.pdf"
+    verificacion: >
+      encontrado_en_busqueda — publicada en La Gaceta No. 35,595 el 10-may-2021 (88 páginas). LEÍDA PARCIALMENTE en el entorno de desarrollo:
+      artículos 4 a 8 (cuatro categorías, 1 a 4; lo que quede por debajo de la categoría 1 es de «muy bajo impacto» y no entra al trámite de
+      evaluación, aunque se puede pedir una constancia de no requerir licencia) y las filas de red vial del sector 10: 10A001 a 10A003 construcción
+      de carreteras de tierra, material selecto y pavimentadas, 10A004 rehabilitación de red pavimentada y 10A005 «rehabilitación o mantenimiento
+      de red vial de terracería (tierra y material selecto)», dimensionadas por KILÓMETROS DEL PROYECTO. Según la posición de las columnas, 10A005
+      solo aparece con «≥ 30 km» en la categoría 1. CONFIRMADO el 16-nov-2026 contra el PDF (pág. 72, fila 248; página renderizada y coordenadas de las
+      palabras; el encabezado «Categoría 1 a 4» está en la pág. 9): «≥ 30 km» queda en la primera de las cuatro columnas y las otras tres están vacías. Lo que
+      queda por debajo de 30 km es de «muy bajo impacto» y no entra al trámite de evaluación (art. 5, pág. 3). NO se confirmó vigencia posterior, el anexo 2
+      (áreas ambientalmente frágiles) ni el reglamento: VERIFICAR. Detalle en docs/08, sección 15.
+    refleja: ["config/ambiente.yaml: reglas"]
+
+  - id: hn_ley_forestal
+    nombre: "Ley Forestal, Áreas Protegidas y Vida Silvestre (Decreto 98-2007)"
+    ambito: Honduras
+    tipo: ley
+    que_es: "Crea el ICF y regula áreas protegidas (SINAPH), zonas núcleo/amortiguamiento y aprovechamiento forestal."
+    uso_en_sistema: "Alertas por zona núcleo, amortiguamiento y bosque."
+    donde: "ICF: https://icf.gob.hn"
+    verificacion: "conocimiento_general (confianza alta en nombre y decreto) — no confirmado en esta sesión: VERIFICAR."
+    refleja: ["config/ambiente.yaml: reglas A1–A3"]
+
+  # ---------------- Honduras: riesgo ----------------
+  - id: hn_sinager
+    nombre: "Ley del Sistema Nacional de Gestión de Riesgos — SINAGER (Decreto 151-2009) y su reglamento (Acuerdo Ejecutivo 032-2010)"
+    ambito: Honduras
+    tipo: ley
+    que_es: "Crea el SINAGER, coordinado por COPECO; establece la gestión de riesgo como política de Estado."
+    uso_en_sistema: "Fundamenta el módulo de riesgo y el uso de mapas de amenaza; COPECO tiene además un manual de evaluación de riesgo del emplazamiento."
+    donde: "FAOLEX: https://faolex.fao.org/docs/pdf/hon94938.pdf"
+    verificacion: "encontrado_en_busqueda — publicada el 26-dic-2009; reglamento 032-2010 citado."
+    refleja: ["config/clima.yaml: subindicadores deslizamiento/inundación"]
+
+  # ---------------- Metodologías internacionales ----------------
+  - id: astm_d6433
+    nombre: "ASTM D6433 — Standard Practice for Roads and Parking Lots Pavement Condition Index (PCI) Surveys"
+    ambito: Internacional
+    tipo: norma
+    que_es: "Método del PCI: inventario de daños por tipo, severidad y densidad en unidades de muestra; curvas de valor deducido; índice 0–100."
+    uso_en_sistema: "Inspira el índice de condición de pavimentos. La maqueta NO implementa las curvas de deducción."
+    donde: "ASTM International (de pago). El manual de daños de PAVER (USACE) es de acceso libre."
+    verificacion: "conocimiento_general (confianza alta)"
+    refleja: ["config/condicion.yaml: pavimentada"]
+
+  - id: usace_tm_5_626
+    nombre: "TM 5-626 Unsurfaced Road Maintenance Management (US Army, 1995) — índice URCI"
+    ambito: Internacional
+    tipo: manual_tecnico
+    que_es: "Método de condición para caminos no pavimentados (URCI 0–100): sección transversal inadecuada, drenaje lateral inadecuado, corrugaciones, polvo, baches, ahuellamiento, agregado suelto."
+    uso_en_sistema: "Inspira la lista de deterioros de caminos no pavimentados. La maqueta NO implementa sus curvas."
+    donde: "https://www.wbdg.org/FFC/ARMYCOE/COETM/tm_5_626.pdf (dominio público)"
+    verificacion: "encontrado_en_busqueda — leído en parte: URL confirmada y Apéndice B leído completo (30-nov-2026): los 7 daños (códigos 81 a 87), sus severidades y su unidad de medida. Las curvas de deducción (Apéndice C) son figuras y NO se leyeron; el cálculo del URCI no está implementado."
+    refleja: ["config/condicion.yaml: no_pavimentada"]
+
+  - id: iri
+    nombre: "IRI — Índice de Rugosidad Internacional (Banco Mundial, Technical Paper 46; ASTM E1926)"
+    ambito: Internacional
+    tipo: norma
+    que_es: "Medida estándar de regularidad superficial (m/km). Se puede estimar con acelerómetros de teléfono (p. ej. RoadLab, RoadRoid) con calibración."
+    uso_en_sistema: "No se usa en la maqueta. Punto de ampliación: columna iri en inspecciones y entrada a HDM-4/RED."
+    donde: "Banco Mundial (Sayers et al., 1986)."
+    verificacion: "conocimiento_general (confianza alta); nombres de apps VERIFICAR disponibilidad."
+    refleja: []
+
+  - id: banco_mundial_red
+    nombre: "RED — Roads Economic Decision Model (Banco Mundial / SSATP, 2004) y HDM-4"
+    ambito: Internacional
+    tipo: modelo
+    que_es: "RED: evaluación económica de caminos de bajo tránsito (≈50–200 veh/día) con enfoque de excedente del consumidor, en Excel. HDM-4: modelo completo de deterioro y costos de usuarios."
+    uso_en_sistema: "La B/C simplificada imita la idea; para decisiones reales exportar los tramos a RED."
+    donde: "https://www.ssatp.org/publication/roads-economic-decision-model-red-economic-evaluation-low-volume-roads-0"
+    verificacion: "encontrado_en_busqueda — SSATP Working Paper 78 (2004)."
+    refleja: ["config/economia.yaml"]
+
+  - id: banco_mundial_rocks
+    nombre: "ROCKS — Road Costs Knowledge System (Banco Mundial)"
+    ambito: Internacional
+    tipo: base_de_datos
+    que_es: "Base de costos unitarios históricos de obras viales en países en desarrollo, por tipo de obra, en USD."
+    uso_en_sistema: "Solo como orden de magnitud para revisar costos; no sustituye contratos hondureños."
+    donde: "https://datacatalog.worldbank.org/search/dataset/0065670/road-costs-knowledge-system-rocks"
+    verificacion: "encontrado_en_busqueda — última actualización de la base: 2008."
+    refleja: []
+
+  - id: pmbok
+    nombre: "Guía del PMBOK (PMI) y enfoque de marco lógico"
+    ambito: Internacional
+    tipo: metodologia
+    que_es: "Buenas prácticas de dirección de proyectos (ciclo de vida, líneas base, valor ganado) y matriz de marco lógico para formulación."
+    uso_en_sistema: "Indicadores de seguimiento (CPI, SPI), fases y lecciones aprendidas."
+    donde: "PMI (de pago); marco lógico: manuales de CEPAL/ILPES (libres)."
+    verificacion: "conocimiento_general (confianza alta)"
+    refleja: ["config/ciclo.yaml: alertas"]
+
+  - id: mcda
+    nombre: "Evaluación multicriterio (suma ponderada; AHP para derivar pesos)"
+    ambito: Internacional
+    tipo: metodologia
+    que_es: "Combinar criterios heterogéneos normalizados con pesos explícitos. AHP (Saaty) permite derivar pesos por comparación por pares con un panel."
+    uso_en_sistema: "Método de priorización. Los pesos actuales son supuestos; se recomienda un taller AHP con actores locales."
+    donde: "Literatura general."
+    verificacion: "conocimiento_general (confianza alta)"
+    refleja: ["config/priorizacion.yaml"]
+
+  - id: rai
+    nombre: "Índice de Acceso Rural (RAI) — indicador ODS 9.1.1"
+    ambito: Internacional
+    tipo: indicador
+    que_es: "Proporción de población rural que vive a menos de 2 km de un camino transitable todo el año."
+    uso_en_sistema: "Justifica el radio de influencia de 2 km."
+    donde: "Banco Mundial."
+    verificacion: "conocimiento_general (confianza alta)"
+    refleja: ["config/general.yaml: impacto.radio_influencia_m"]
+
+  # ---------------- Fuentes de datos citadas como 'fuente' en config ----------------
+  - id: chirps
+    nombre: "CHIRPS — Climate Hazards Group InfraRed Precipitation with Station data"
+    ambito: Internacional
+    tipo: dato
+    que_es: "Lluvia diaria en grilla (~5.5 km) desde 1981."
+    uso_en_sistema: "Línea base de lluvia."
+    donde: "https://www.chc.ucsb.edu/data/chirps"
+    verificacion: "conocimiento_general (confianza alta)"
+    refleja: ["config/clima.yaml: escenario historico"]
+
+  - id: cmip6
+    nombre: "CMIP6 / escenarios SSP (IPCC AR6)"
+    ambito: Internacional
+    tipo: dato
+    que_es: "Proyecciones de modelos climáticos globales bajo trayectorias socioeconómicas compartidas (SSP1-2.6, SSP2-4.5, SSP3-7.0, SSP5-8.5)."
+    uso_en_sistema: "Porcentajes de cambio de lluvia por escenario (hoy ilustrativos)."
+    donde: "WorldClim, NASA NEX-GDDP-CMIP6, Atlas del IPCC."
+    verificacion: "conocimiento_general (confianza alta)"
+    refleja: ["config/clima.yaml: escenarios"]
+
+  # ---------------- Vulnerabilidad territorial ----------------
+  - id: inform_subnacional
+    nombre: "INFORM — Índice de Gestión de Riesgos, modelo subnacional Honduras (2018)"
+    ambito: Honduras / Internacional
+    tipo: metodologia
+    que_es: "Índice compuesto de riesgo por municipio (298) con tres dimensiones: amenaza y exposición, vulnerabilidad (socioeconómica y grupos vulnerables) y falta de capacidad de respuesta (institucional e infraestructura, que incluye acceso). Escala 0–10."
+    uso_en_sistema: "Referencia de estructura (dimensiones → categorías → indicadores), de normalización con mínimos/máximos y de la idea de separar amenaza de vulnerabilidad."
+    donde: "https://drmkc.jrc.ec.europa.eu/inform-index/INFORM-Subnational-Risk/Honduras"
+    verificacion: "encontrado_en_busqueda — estructura, cobertura y clases 2018 confirmadas en extractos; no se leyó el documento metodológico completo (pesos y fórmulas: VERIFICAR)."
+    refleja: ["config/vulnerabilidad.yaml: normalizacion, agregacion, dimensiones"]
+
+  - id: sit_ete_conservacion_no_pav
+    nombre: "SIT — Especificaciones Especiales de Conservación de Carreteras no Pavimentadas (pliego LPR-SIT-108-2022, julio de 2022)"
+    ambito: Honduras
+    tipo: especificacion_tecnica
+    que_es: >
+      Documento base de una licitación privada nacional de la SIT para reparar 10.45 km de la ruta CA-4 a La Fraternidad (Ocotepeque). Define los
+      renglones de obra y sus especificaciones: limpieza del derecho de vía (km), limpieza de alcantarillas (ml), alcantarillas de tubo de
+      concreto reforzado (ml), acarreo de tubería (ml-km), estructuras de mampostería (m3), conformación de carretera balastada (km), material
+      selecto balastado de 15 cm (m3), acarreo de material selecto (m3-km), enchape de cunetas de 10 cm (m2) y administración delegada (10 %).
+      Exige material de balasto con límite líquido máximo de 35, índice de plasticidad de 6 a 12, CBR mayor de 20, 5 a 15 % que pasa el tamiz N° 200 y
+      40 a 65 % retenido en el N° 4; capa compactada de al menos 10 cm, ancho de calzada de 4 a 7 m, compactación al 95 % (AASHTO T-99) y bombeo de 3 a 5 %.
+    uso_en_sistema: >
+      Nombres y unidades reales de los renglones (base para reestructurar los costos por renglón de pago), criterios de calidad del balasto,
+      espesores y anchos, y vigencia del Tomo 5 del Manual de Carreteras.
+    donde: "Aportado por la autora. Origen: https://datosabiertos.oncae.gob.hn (portal de ONCAE), documento LPR-SIT-108-2022-DocBase-LP RedNoPavimentada.pdf"
+    verificacion: >
+      aportado_por_autora — LEÍDOS: sección V, la sección VI desde el inicio hasta las especificaciones 6 y 7 completas, y de forma parcial las
+      especificaciones 1, 2, 8, 9, 10 y 11. El formulario de precios está EN BLANCO: NO trae precios unitarios. NO usa los términos «conformación I»
+      ni «conformación II»: el renglón se llama «conformación de carretera balastada». VERIFICAR: vigencia posterior a julio de 2022 y si otros
+      pliegos (LPR-SIT-087-2022 y otros) usan nombres distintos.
+    refleja: ["config/tratamientos.yaml: np_reconformacion, np_regravado, ancho_por_defecto_m"]
+
+  - id: sieca_normas_ambientales_2002
+    nombre: "SIECA — Manual Centroamericano de Normas Ambientales para el Diseño, Construcción y Mantenimiento de Carreteras (noviembre de 2002)"
+    ambito: Centroamérica
+    tipo: manual_tecnico
+    que_es: >
+      Normas ambientales por etapa del ciclo vial (planificación, diseño, construcción, operación y mantenimiento), elaboradas para SIECA con
+      financiamiento de USAID y revisadas por delegados de los ministerios de transporte de la región. La etapa de construcción incluye bancos de
+      préstamo y canteras, obras de drenaje y botaderos. La sección E (mantenimiento) pide, entre otras cosas, mantener las obras ambientales con
+      mantenimiento rutinario y periódico, limpiar los sedimentos de las estructuras de drenaje, depositar los sobrantes en sitios autorizados y no
+      pagar el mantenimiento de taludes o cunetas naturales cuando se haga limpia a ras del suelo o quema, ni usar herbicidas en las obras de drenaje.
+    uso_en_sistema: "Respaldo de las alertas ambientales de mantenimiento y de los bancos de préstamo del balasto; complementa la Tabla de Categorización."
+    donde: "Aportado por la autora (PDF, 99 páginas). Publicado por SIECA."
+    verificacion: >
+      aportado_por_autora — LEÍDOS: portada, índice y la sección E (mantenimiento). NO leídos: la sección C.7 (bancos de préstamo y canteras) ni el
+      resto de las etapas. VERIFICAR: si SIECA lo actualizó después de 2002 y su aplicación formal en Honduras.
+    refleja: ["config/ambiente.yaml (lógica general)"]
+
+  - id: inform_cc_2022
+    nombre: "INFORM Climate Change (JRC de la Comisión Europea y CMCC), octubre de 2022"
+    ambito: Internacional
+    tipo: metodologia
+    que_es: >
+      Extensión del índice INFORM de riesgo que proyecta cómo cambia el riesgo de crisis humanitaria con el cambio climático,
+      combinando trayectorias de concentración (RCP4.5 y RCP8.5) con trayectorias socioeconómicas (SSP) en los horizontes 2022, 2050
+      y 2080. Solo modifica la dimensión de peligro y exposición. Publicado bajo licencia CC BY 4.0 (doi:10.2760/383939, JRC130772).
+    uso_en_sistema: "Referencia conceptual de los escenarios de config/clima.yaml (histórico, SSP2-4.5 y SSP5-8.5 a 2050) y de la idea de «brecha de vulnerabilidad»."
+    donde: "https://drmkc.jrc.ec.europa.eu/inform-index"
+    verificacion: >
+      aportado_por_autora — leídas las páginas 1 a 5 del folleto y la hoja About del Excel global (versión del 13 de octubre de 2022, CC BY 4.0).
+      VERIFICAR: el folleto habla de horizontes 2050 y 2080 y la matriz de Honduras de 2050 y 2090; y que la correspondencia con los
+      escenarios del sistema (SSP2-4.5 y SSP5-8.5) sea exacta.
+    refleja: ["config/clima.yaml: escenarios"]
+
+  - id: serna_cadenas_riesgo
+    nombre: "SERNA — Módulo de Adaptación, cadenas de riesgo climático (SNMCC); fuente: SERNA-BTR1 (2024), cap. 4"
+    ambito: Honduras
+    tipo: marco_conceptual
+    que_es: >
+      Marco oficial de cadenas de riesgo: señales climáticas → exposición → consecuencias intermedias → vulnerabilidad → riesgo climático,
+      por sector. El sector «Infraestructura y desarrollo socioeconómico» incluye la infraestructura vial como elemento expuesto,
+      los daños y obstrucciones del drenaje por lluvias intensas y deslizamientos como consecuencia, y la infraestructura en mal
+      estado y la falta de actualización de documentos técnicos de diseño resiliente como vulnerabilidades.
+    uso_en_sistema: "Respaldo de la lógica del módulo de clima y riesgo (amenaza → exposición del tramo → vulnerabilidad) y de dar peso al drenaje."
+    donde: "https://snmcc.serna.gob.hn/cadenasderiesgo y https://snmcc.serna.gob.hn/infraestructura"
+    verificacion: >
+      aportado_por_autora — leídas las dos páginas desde el entorno de desarrollo. No son una base de datos ni traen cifras; el documento
+      de origen (BTR1, capítulo 4) no se leyó. VERIFICAR el documento y su fecha.
+    refleja: ["config/clima.yaml (lógica general)"]
+
+  - id: ipm_hn
+    nombre: "Índice de Pobreza Multidimensional (método Alkire-Foster; IPM-HN)"
+    ambito: Honduras / Internacional
+    tipo: metodologia
+    que_es: "Mide privaciones simultáneas de los hogares en varias dimensiones (salud, educación, trabajo, vivienda). El IPM-HN es la versión nacional."
+    uso_en_sistema: "Referencia para la dimensión socioeconómica; si se obtiene por municipio puede sustituir a los indicadores sueltos."
+    donde: "MPPN (mppn.org), OPHI, PNUD Honduras."
+    verificacion: "encontrado_en_busqueda — síntesis IPM-HN 2012–2016 localizada. Dato municipal no encontrado: VERIFICAR."
+    refleja: ["config/vulnerabilidad.yaml: dimension socioeconomica"]
+
+  - id: ine_nbi
+    nombre: "Método de Necesidades Básicas Insatisfechas (NBI) — INE Honduras, Censo 2013"
+    ambito: Honduras
+    tipo: metodologia_oficial
+    que_es: "Clasifica como pobre al hogar con al menos una necesidad básica insatisfecha (vivienda, saneamiento, agua, educación, capacidad de subsistencia)."
+    uso_en_sistema: "Indicador de pobreza de la dimensión socioeconómica."
+    donde: "INE: https://ine.gob.hn"
+    verificacion: "encontrado_en_busqueda (definición citada por prensa con fuente INE). Tabla municipal: VERIFICAR."
+    refleja: ["config/vulnerabilidad.yaml: indicadores pobreza, analfabetismo"]
+
+  - id: ephpm
+    nombre: "EPHPM — Encuesta Permanente de Hogares de Propósitos Múltiples (INE)"
+    ambito: Honduras
+    tipo: dato
+    que_es: "Encuesta de hogares: pobreza por ingreso, empleo, ingresos. No es representativa por municipio."
+    uso_en_sistema: "Ingreso y desempleo (a nivel de dominio/departamento, o con estimación de áreas pequeñas)."
+    donde: "INE: https://ine.gob.hn"
+    verificacion: "conocimiento_general (confianza alta); no confirmado en esta sesión: VERIFICAR."
+    refleja: ["config/vulnerabilidad.yaml: indicadores ingreso, desempleo, empleo_agro"]
+
+  - id: idh_pnud
+    nombre: "Índice de Desarrollo Humano municipal — Informe sobre Desarrollo Humano de Honduras 2022 (PNUD)"
+    ambito: Honduras
+    tipo: indicador
+    que_es: "IDH (salud, educación, ingreso) calculado para los 298 municipios."
+    uso_en_sistema: "Contraste externo: el ranking de vulnerabilidad propio debería parecerse (a la inversa) al del IDH."
+    donde: "PNUD Honduras."
+    verificacion: "encontrado_en_busqueda"
+    refleja: []

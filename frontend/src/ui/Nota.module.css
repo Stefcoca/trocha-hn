@@ -1,0 +1,5 @@
+.texto {
+  font-size: var(--calcite-font-size-relative-base);
+  line-height: var(--calcite-font-line-height-relative-base);
+  color: var(--calcite-color-text-3);
+}

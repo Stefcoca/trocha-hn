@@ -1,0 +1,13 @@
+.columnas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: var(--calcite-spacing-lg);
+  align-items: start;
+}
+
+.columna {
+  display: flex;
+  flex-direction: column;
+  gap: var(--calcite-spacing-md);
+  min-width: 0;
+}

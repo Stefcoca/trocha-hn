@@ -1,0 +1,35 @@
+.superficie {
+  border-radius: var(--calcite-corner-radius-sm);
+  box-shadow: var(--calcite-shadow-sm);
+  overflow: hidden;
+}
+
+.punto {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.textos {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.titulo {
+  font-weight: var(--calcite-font-weight-semibold);
+  font-size: var(--calcite-font-size-relative-base);
+}
+
+.subtitulo {
+  color: var(--calcite-color-text-2);
+  font-size: var(--calcite-font-size-sm);
+}
+
+.cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--calcite-spacing-sm);
+  padding: var(--calcite-spacing-sm);
+}

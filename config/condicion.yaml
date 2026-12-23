@@ -1,0 +1,65 @@
+# Índice de condición del tramo (0 = destruido, 100 = excelente).
+#
+# Fórmula de la maqueta (simplificada y transparente):
+#   deducción_i = peso_i × factor_severidad × extensión_%      (extensión = % del tramo afectado)
+#   índice      = max(0, 100 − Σ deducción_i)
+#
+# OJO: esto NO es el PCI de ASTM D6433 ni el URCI de TM 5-626. Ambos usan curvas de deducción
+# por tipo/severidad/densidad y un valor deducido corregido. Aquí solo se toma su lógica general
+# (tipo de daño + severidad + extensión). Para reemplazarlo: ver docs/03_NORMATIVAS_Y_METODOLOGIAS.md.
+
+categorias:                        # de mayor a menor; se toma la primera cuyo "min" se cumple
+  - {nombre: bueno,    min: 70, color: "#2e9e5b"}
+  - {nombre: regular,  min: 45, color: "#e6b800"}
+  - {nombre: malo,     min: 25, color: "#e8731a"}
+  - {nombre: muy_malo, min: 0,  color: "#c62828"}
+categorias_meta:
+  estado: supuesto
+  fuente: null
+  nota: "Cortes ilustrativos. El PCI usa una escala de 7 clases; la SIT puede tener su propia escala (VERIFICAR)."
+
+factor_severidad:
+  baja: 0.4
+  media: 0.7
+  alta: 1.0
+  estado: supuesto
+  fuente: null
+  nota: "Ponderación lineal simple de la severidad."
+
+pavimentada:
+  estado: referenciado
+  fuente: astm_d6433
+  nota: >
+    La lista de daños sigue la lógica del PCI y las clases del dataset RDD2022 (D00, D10, D20, D40).
+    Los pesos son supuestos de la maqueta, no valores de la norma.
+  danos:
+    grieta_longitudinal: {peso: 0.35, nombre: "Grieta longitudinal", clase_rdd: D00}
+    grieta_transversal:  {peso: 0.35, nombre: "Grieta transversal",  clase_rdd: D10}
+    piel_cocodrilo:      {peso: 1.00, nombre: "Piel de cocodrilo (fatiga)", clase_rdd: D20}
+    bache:               {peso: 1.20, nombre: "Bache", clase_rdd: D40}
+    ahuellamiento:       {peso: 0.70, nombre: "Ahuellamiento", clase_rdd: null}
+    desprendimiento:     {peso: 0.50, nombre: "Desprendimiento / peladura", clase_rdd: null}
+    parche_deteriorado:  {peso: 0.30, nombre: "Parche deteriorado", clase_rdd: null}
+
+no_pavimentada:
+  estado: referenciado
+  fuente: usace_tm_5_626
+  nota: >
+    La lista de deterioros sigue la del URCI (sección transversal, drenaje lateral, corrugaciones, polvo,
+    baches, ahuellamiento, agregado suelto) más erosión/lavado, frecuente en caminos de montaña.
+    Los pesos son supuestos de la maqueta.
+  danos:
+    bache:                {peso: 0.80, nombre: "Baches"}
+    ahuellamiento:        {peso: 0.70, nombre: "Ahuellamiento / roderas"}
+    erosion:              {peso: 0.90, nombre: "Erosión / lavado de la calzada (cárcavas)"}
+    corrugacion:          {peso: 0.40, nombre: "Corrugaciones (calamina)"}
+    seccion_transversal:  {peso: 0.60, nombre: "Pérdida de bombeo / sección transversal"}
+    drenaje_deficiente:   {peso: 0.70, nombre: "Drenaje lateral deficiente (cunetas)"}
+    perdida_grava:        {peso: 0.60, nombre: "Pérdida de grava / agregado suelto"}
+    polvo:                {peso: 0.10, nombre: "Polvo"}
+
+sin_inspeccion:
+  necesidad_por_defecto: 0.5      # valor 0–1 que usa la priorización si el tramo no tiene inspección
+  estado: supuesto
+  fuente: null
+  nota: "Un tramo sin dato no debe quedar ni primero ni último; se marca y se pide inspeccionarlo."

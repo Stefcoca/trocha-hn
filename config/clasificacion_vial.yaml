@@ -1,0 +1,42 @@
+# Clasificación legal de la red vial y su relación con el tránsito.
+#
+# Fuente: Manual de Carreteras de Honduras, Tomo 3 "Instrucciones de Diseño" (SOPTRAVI, dic. 1996), Cap. I,
+# pp. 27 a 29, que cita la Ley de Vías de Comunicación Terrestre (Decreto 173, art. 1 a 6) y asigna rangos de
+# vehículos diarios proyectados a 10 años.
+#
+# LIMITACIONES (leer antes de usar):
+#  - Los rangos del manual son de TRÁNSITO PROYECTADO A 10 AÑOS; los datos de la red traen TPDA ACTUAL. Una
+#    discrepancia de categoría es una ALERTA para revisar, no un error.
+#  - El manual da los rangos con "entre X y Y" sin decir en qué extremo se incluye el límite. La maqueta usa:
+#    límite inferior INCLUIDO, superior EXCLUIDO. Es una convención de la maqueta.
+#  - La vigencia legal de la ley y de sus reformas está por VERIFICAR (ver normativas.yaml, hn_ley_vias).
+#  - El manual es de 1996; la SIT puede usar hoy otra clasificación funcional.
+
+rangos_tpd:
+  estado: referenciado
+  fuente: hn_ley_vias
+  nota: "Tomo 3, Cap. I, pp. 27-29. Convención de la maqueta: límite inferior incluido, superior excluido."
+  categorias:                       # de mayor a menor tránsito
+    - {id: especial,    nombre: "Carretera Especial",              tpd_min: 15000, tpd_max: null}
+    - {id: principal,   nombre: "Carretera Principal o Troncal",   tpd_min: 5000,  tpd_max: 15000}
+    - {id: secundaria,  nombre: "Carretera Secundaria",            tpd_min: 1000,  tpd_max: 5000}
+    - {id: vecinal,     nombre: "Camino Vecinal",                  tpd_min: 150,   tpd_max: 1000}
+    - {id: penetracion, nombre: "Camino de Penetración",           tpd_min: 0,     tpd_max: 150}
+
+# Equivalencias para leer el campo `clasificacion` de datos reales (se comparan sin tildes ni mayúsculas).
+alias:
+  estado: supuesto
+  fuente: null
+  nota: "Nombres alternativos que podrían traer los shapefiles oficiales; ajustar según los datos reales."
+  mapa:
+    especial: especial
+    especiales: especial
+    principal: principal
+    principales: principal
+    troncal: principal
+    secundaria: secundaria
+    secundarias: secundaria
+    vecinal: vecinal
+    vecinales: vecinal
+    penetracion: penetracion
+    acceso: penetracion

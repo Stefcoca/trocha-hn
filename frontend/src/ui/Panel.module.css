@@ -1,0 +1,25 @@
+/* El panel de Calcite viene al 100 % de alto: dentro de una columna debe medir lo que mide su contenido. */
+.superficie {
+  height: auto;
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: auto;
+  min-width: 0;
+  border-radius: var(--calcite-corner-radius-sm);
+  box-shadow: var(--calcite-shadow-sm);
+  overflow: hidden;
+}
+
+.titulo {
+  margin: 0;
+  font-size: var(--calcite-font-size-relative-base);
+  font-weight: var(--calcite-font-weight-semibold);
+}
+
+.cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--calcite-spacing-md);
+  padding: var(--calcite-spacing-md);
+  min-width: 0;
+}

@@ -1,0 +1,4 @@
+DATOS FICTICIOS DE MAQUETA — generados por scripts/make_sample_data.py. No representan ningún lugar real.
+
+Para regenerar: python scripts/make_sample_data.py
+Los datos reales van en data/real/<dataset>/ (ver docs/02_CATALOGO_DATOS.md).

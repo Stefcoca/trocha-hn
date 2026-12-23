@@ -1,0 +1,88 @@
+# Ciclo del proyecto: fases → etapas → puertas de aprobación.
+# Una puerta se puede aprobar solo si todos sus requisitos están cumplidos y la puerta anterior está aprobada.
+
+estado: referenciado
+fuente: sefin_guia_metodologica
+nota: >
+  Estructura inspirada en el ciclo de preinversión–inversión–operación del SNIPH (idea, perfil, prefactibilidad/
+  factibilidad) y en los grupos de procesos del PMBOK. Los nombres exactos de etapas y los requisitos que exige
+  la DGIP deben tomarse de la Guía Metodológica General y de las Normas Técnicas de Inversión Pública (VERIFICAR).
+
+fases:
+  - id: inicio
+    nombre: "Inicio (preinversión)"
+    etapas:
+      - id: idea
+        nombre: "Idea"
+        puerta:
+          id: G1
+          nombre: "Idea registrada"
+          requisitos:
+            - {id: problema,     nombre: "Problema identificado y tramos definidos"}
+            - {id: condicion,    nombre: "Inspección de condición de los tramos"}
+      - id: perfil
+        nombre: "Perfil"
+        puerta:
+          id: G2
+          nombre: "Perfil aprobado"
+          requisitos:
+            - {id: beneficiarios, nombre: "Beneficiarios y área de influencia cuantificados"}
+            - {id: alternativas,  nombre: "Alternativas de tratamiento y costo estimado"}
+            - {id: tamizaje_amb,  nombre: "Tamizaje ambiental y de riesgo"}
+      - id: viabilidad
+        nombre: "Viabilidad / factibilidad"
+        puerta:
+          id: G3
+          nombre: "Viabilidad técnica, económica y ambiental"
+          requisitos:
+            - {id: diseno,        nombre: "Diseño y planos (integración con sistema de planos)"}
+            - {id: presupuesto,   nombre: "Presupuesto detallado"}
+            - {id: eval_economica, nombre: "Evaluación económica (B/C, VAN, TIR)"}
+            - {id: ambiental,     nombre: "Trámite ambiental resuelto según categoría"}
+      - id: decision
+        nombre: "Decisión de inversión"
+        puerta:
+          id: G4
+          nombre: "Financiamiento y decisión de ejecutar"
+          requisitos:
+            - {id: financiamiento, nombre: "Fuente de financiamiento asignada"}
+            - {id: priorizacion,   nombre: "Proyecto dentro del corte de priorización"}
+  - id: ejecucion
+    nombre: "Ejecución"
+    etapas:
+      - id: contratacion
+        nombre: "Contratación"
+        puerta:
+          id: G5
+          nombre: "Orden de inicio"
+          requisitos:
+            - {id: contrato,      nombre: "Contrato firmado"}
+            - {id: cronograma,    nombre: "Cronograma y línea base aprobados"}
+      - id: construccion
+        nombre: "Construcción / supervisión"
+        puerta:
+          id: G6
+          nombre: "Recepción de obra"
+          requisitos:
+            - {id: avance_100,    nombre: "Avance físico 100 %"}
+            - {id: calidad,       nombre: "Control de calidad y supervisión conformes"}
+  - id: cierre
+    nombre: "Cierre"
+    etapas:
+      - id: cierre
+        nombre: "Cierre y evaluación"
+        puerta:
+          id: G7
+          nombre: "Proyecto cerrado"
+          requisitos:
+            - {id: as_built,      nombre: "Planos as-built entregados"}
+            - {id: liquidacion,   nombre: "Liquidación financiera"}
+            - {id: remedicion,    nombre: "Re-medición de condición de los tramos"}
+            - {id: lecciones,     nombre: "Lecciones aprendidas registradas"}
+
+alertas:
+  desviacion_costo_pct: 10        # alerta si el costo proyectado supera el presupuesto en más de esto
+  retraso_avance_pts: 10          # alerta si el avance físico va más de N puntos por debajo del programado
+  estado: supuesto
+  fuente: pmbok
+  nota: "Umbrales de alerta ilustrativos; el valor ganado (CPI/SPI) se calcula según la práctica del PMBOK."

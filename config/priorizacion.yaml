@@ -1,0 +1,91 @@
+# Priorización multicriterio (suma ponderada, método transparente).
+#
+#   puntaje = 100 × Σ (peso_i × valor_normalizado_i) / Σ peso_i
+#
+# Cada criterio se normaliza a 0–1 donde 1 = "más razón para intervenir".
+# normalizacion:
+#   minmax         -> (x − mín) / (máx − mín) sobre toda la red (relativo: cambia si cambia la red)
+#   fija: {min, max} -> escala absoluta, comparable entre corridas
+# Los pesos se pueden cambiar aquí o en vivo desde la pantalla "Priorización".
+# NINGÚN peso está validado: son un punto de partida para discutir con los tomadores de decisión.
+
+criterios:
+  - id: condicion
+    nombre: "Necesidad por condición"
+    indicador: necesidad_condicion          # (100 − índice de condición) / 100
+    normalizacion: {fija: {min: 0, max: 1}}
+    peso: 30
+    estado: supuesto
+    fuente: null
+    nota: "Peor condición = mayor prioridad."
+  - id: beneficiarios
+    nombre: "Población beneficiada (directa + dependiente)"
+    indicador: poblacion_acumulada
+    normalizacion: minmax
+    peso: 20
+    estado: supuesto
+    fuente: sefin_guia_metodologica
+    nota: "La guía de inversión pública pide identificar beneficiarios; el peso es supuesto."
+  - id: servicios
+    nombre: "Acceso a escuelas y salud"
+    indicador: servicios_dependientes       # escuelas + 2 × centros de salud que dependen del tramo
+    normalizacion: minmax
+    peso: 12
+    estado: supuesto
+    fuente: null
+    nota: "El factor 2 para salud es un supuesto."
+  - id: productivo
+    nombre: "Área productiva servida"
+    indicador: area_productiva_acumulada_ha
+    normalizacion: minmax
+    peso: 12
+    estado: supuesto
+    fuente: null
+    nota: "Hectáreas de cultivo dentro del área de influencia del tramo y de los tramos que dependen de él."
+  - id: conectividad
+    nombre: "Conectividad (tramos que dependen de este)"
+    indicador: tramos_dependientes
+    normalizacion: minmax
+    peso: 8
+    estado: supuesto
+    fuente: null
+    nota: "Si este tramo se corta, cuántos tramos quedan aislados del origen."
+  - id: transito
+    nombre: "Tránsito (TPDA)"
+    indicador: tpda
+    normalizacion: minmax
+    peso: 8
+    estado: supuesto
+    fuente: null
+    nota: "Requiere conteos; en la maqueta es un valor inventado por carretera."
+  - id: riesgo_climatico
+    nombre: "Riesgo climático (escenario de referencia)"
+    indicador: riesgo_climatico
+    normalizacion: {fija: {min: 0, max: 100}}
+    peso: 10
+    estado: supuesto
+    fuente: sieca_mantenimiento
+    nota: "Mayor riesgo = mayor urgencia de obras de drenaje/protección."
+
+escenario_riesgo_referencia: historico
+
+# Modulación por necesidad: evita que un tramo en buen estado encabece la lista solo por ser importante.
+#   puntaje final = puntaje ponderado × (piso + (1 − piso) × necesidad_condicion)
+# Con piso = 1 se desactiva (queda la suma ponderada pura).
+modulacion_necesidad:
+  activa: true
+  piso: 0.3
+  estado: supuesto
+  fuente: null
+  nota: "Decisión de diseño de la maqueta. Un tramo perfecto conserva el 30 % de su puntaje (mantenimiento preventivo)."
+
+# El mantenimiento rutinario se presupuesta aparte para TODA la red; no compite en el ranking de inversión.
+excluir_rutinario_del_ranking: true
+tratamientos_rutinarios: [pav_rutinario, np_rutinario]
+
+presupuesto:
+  disponible_hnl: 25000000
+  metodo: voraz_con_salto        # recorre el ranking; si un tramo no cabe, lo salta y sigue con el siguiente
+  estado: decision_usuaria
+  fuente: null
+  nota: "Monto de ejemplo. 'voraz_con_salto' aprovecha saldo; 'corte_estricto' se detiene en el primero que no cabe."

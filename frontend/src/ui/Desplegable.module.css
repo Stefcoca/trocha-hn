@@ -1,0 +1,7 @@
+/* Lo que se abre se apila en columna, como en cualquier panel de la app: sin esto, varias notas seguidas se leerían pegadas en una línea. */
+.contenido {
+  display: flex;
+  flex-direction: column;
+  gap: var(--calcite-spacing-xxs);
+  padding: var(--calcite-spacing-xxs) 0;
+}

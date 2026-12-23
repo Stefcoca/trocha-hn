@@ -1,0 +1,129 @@
+# Índice de vulnerabilidad territorial por MUNICIPIO (0–100; mayor = más vulnerable).
+# Objetivo: demostrar con datos qué zonas son más vulnerables y, aparte, dónde la inversión VIAL rinde más.
+#
+#   1) Cada indicador se normaliza a 0–1 (1 = peor situación).
+#   2) Dimensión  = media ponderada de sus indicadores disponibles × 100.
+#   3) Índice     = agregación de las dimensiones (media ponderada o geométrica).
+#   4) Sensibilidad: se repite el cálculo miles de veces variando los pesos al azar para ver si el
+#      ranking se sostiene (un resultado que solo aparece con unos pesos concretos no es defendible).
+#
+# "Vulnerable" NO es lo mismo que "prioridad de inversión vial": ver bloque prioridad_vial al final.
+# Estructura inspirada en INFORM (amenaza y exposición / vulnerabilidad / falta de capacidad) y en los
+# índices de pobreza multidimensional; NINGÚN peso ni umbral fue tomado de esos documentos.
+
+normalizacion:
+  metodo: minmax_recortado        # minmax_recortado | minmax | rango (posición relativa 0–1)
+  percentil_inferior: 5           # los valores extremos se recortan a estos percentiles antes del min-max
+  percentil_superior: 95
+  estado: supuesto
+  fuente: inform_subnacional
+  nota: >
+    Recortar extremos evita que un solo municipio atípico aplaste a los demás. INFORM también fija mínimos y
+    máximos por indicador; los percentiles 5–95 son un supuesto de la maqueta.
+
+agregacion:
+  metodo: media_ponderada         # media_ponderada | geometrica
+  estado: supuesto
+  fuente: inform_subnacional
+  nota: >
+    La media ponderada permite compensación entre dimensiones (mucha pobreza compensa poca amenaza).
+    La geométrica castiga los desequilibrios: probar ambas es parte del análisis de sensibilidad.
+    HALLAZGO EN LOS DATOS (matriz INFORM Honduras 2026, aportada por la autora): el riesgo INFORM de los 298 municipios coincide con la
+    media GEOMÉTRICA SIN PESOS de sus tres dimensiones (peligro y exposición, vulnerabilidad, capacidad de respuesta): error medio 0,025
+    frente a 0,12 con media aritmética. Es decir, INFORM usa la geométrica con pesos iguales; este índice usa otra cosa por defecto
+    (media ponderada con pesos propios). La elección sigue siendo un supuesto; ahora hay un motivo documentado para compararla.
+
+dimensiones:
+  - id: socioeconomica
+    nombre: "Socioeconómica"
+    peso: 35
+    estado: supuesto
+    fuente: ipm_hn
+    nota: "Peso supuesto. Si se consigue el IPM o el IDH municipal, pueden sustituir a los indicadores sueltos."
+    indicadores:
+      - {id: pobreza,       nombre: "Hogares con necesidades básicas insatisfechas (%)", campo: pobreza_nbi_pct,        sentido: mayor_peor, peso: 40, estado: supuesto, fuente: ine_nbi}
+      - {id: analfabetismo, nombre: "Analfabetismo (%)",                                campo: analfabetismo_pct,      sentido: mayor_peor, peso: 20, estado: supuesto, fuente: ine_nbi}
+      - {id: ingreso,       nombre: "Ingreso per cápita mensual (HNL)",                 campo: ingreso_per_capita_hnl, sentido: menor_peor, peso: 25, estado: supuesto, fuente: ephpm}
+      - {id: desempleo,     nombre: "Desempleo / subempleo (%)",                        campo: desempleo_pct,          sentido: mayor_peor, peso: 15, estado: supuesto, fuente: ephpm}
+  - id: aislamiento
+    nombre: "Aislamiento / accesibilidad"
+    peso: 30
+    estado: supuesto
+    fuente: rai
+    nota: "Es la dimensión que una inversión vial SÍ puede cambiar; por eso también se usa como 'brecha de accesibilidad'."
+    indicadores:
+      - {id: t_salud,    nombre: "Tiempo de viaje al centro de salud (min)",        campo: tiempo_salud_min,        sentido: mayor_peor, peso: 25, estado: supuesto, fuente: null}
+      - {id: t_escuela,  nombre: "Tiempo de viaje a educación media (min)",         campo: tiempo_escuela_min,      sentido: mayor_peor, peso: 20, estado: supuesto, fuente: null}
+      - {id: t_cabecera, nombre: "Tiempo de viaje a la cabecera / mercado (min)",   campo: tiempo_cabecera_min,     sentido: mayor_peor, peso: 20, estado: supuesto, fuente: null}
+      - {id: no_pav,     nombre: "Red vial no pavimentada (%)",                     campo: red_no_pavimentada_pct,  sentido: mayor_peor, peso: 15, estado: supuesto, fuente: null}
+      - {id: mal_estado, nombre: "Red vial en mal o muy mal estado (%)",            campo: red_mal_estado_pct,      sentido: mayor_peor, peso: 20, estado: supuesto, fuente: null}
+  - id: amenazas
+    nombre: "Exposición a amenazas y clima"
+    peso: 25
+    estado: supuesto
+    fuente: inform_subnacional
+    nota: "Peso supuesto. La lluvia extrema se ajusta con el escenario climático elegido (config/clima.yaml)."
+    indicadores:
+      - {id: deslizamiento,  nombre: "Superficie con amenaza de deslizamiento (%)", campo: amenaza_deslizamiento_pct, sentido: mayor_peor, peso: 30, estado: supuesto, fuente: hn_sinager}
+      - {id: inundacion,     nombre: "Superficie con amenaza de inundación (%)",    campo: amenaza_inundacion_pct,    sentido: mayor_peor, peso: 25, estado: supuesto, fuente: hn_sinager}
+      - {id: sequia,         nombre: "Índice de sequía (0–1)",                      campo: sequia_indice,             sentido: mayor_peor, peso: 20, estado: supuesto, fuente: null}
+      - {id: lluvia_extrema, nombre: "Lluvia máxima diaria (mm)",                   campo: lluvia_extrema_mm,         sentido: mayor_peor, peso: 25, estado: supuesto, fuente: chirps, aplica_cambio: cambio_lluvia_extrema_pct}
+  - id: productiva
+    nombre: "Dependencia productiva"
+    peso: 10
+    opcional: true
+    estado: supuesto
+    fuente: null
+    nota: "Opcional. Un municipio que vive de un solo cultivo que sale por un solo camino es más frágil."
+    indicadores:
+      - {id: cafe,        nombre: "Superficie dedicada a café (%)",        campo: area_cafe_pct,       sentido: mayor_peor, peso: 60, estado: supuesto, fuente: null}
+      - {id: empleo_agro, nombre: "Población ocupada en agricultura (%)",  campo: empleo_agricola_pct, sentido: mayor_peor, peso: 40, estado: supuesto, fuente: ephpm}
+
+categorias:
+  - {nombre: muy_alta, min: 70, color: "#7f1d1d"}
+  - {nombre: alta,     min: 55, color: "#c62828"}
+  - {nombre: media,    min: 40, color: "#e8731a"}
+  - {nombre: baja,     min: 25, color: "#e6b800"}
+  - {nombre: muy_baja, min: 0,  color: "#2e9e5b"}
+categorias_meta:
+  estado: supuesto
+  fuente: null
+  nota: "Cortes ilustrativos. Como la normalización es relativa, las categorías comparan municipios entre sí, no contra un estándar."
+
+sensibilidad:
+  simulaciones: 1000
+  variacion_pesos: 0.5            # cada peso se multiplica por un factor al azar entre (1 − v) y (1 + v)
+  top_n: 10
+  semilla: 504
+  estado: supuesto
+  fuente: null
+  nota: "±50 % es una variación amplia a propósito. Se varían pesos de dimensiones y de indicadores a la vez."
+
+# Prioridad de inversión VIAL por municipio (distinta de la vulnerabilidad social):
+#   prioridad_vial = 100 × V^a × B^b × C^c   (cada factor en 0–1; luego se reescala para que el máximo sea 100)
+#     V = índice de vulnerabilidad / 100
+#     B = brecha de accesibilidad = dimensión "aislamiento" / 100  (lo que un camino puede mejorar)
+#     C = costo-eficiencia = personas beneficiadas por lempira necesario para cerrar la brecha vial, normalizado
+prioridad_vial:
+  exponentes: {vulnerabilidad: 1.0, brecha: 1.0, costo_eficiencia: 0.5}
+  piso: 0.05                      # ningún factor baja de esto (evita que un cero anule todo)
+  campo_poblacion: poblacion
+  campo_costo: costo_brecha_vial_hnl
+  estado: supuesto
+  fuente: sefin_guia_metodologica
+  nota: >
+    Forma multiplicativa: un municipio muy vulnerable pero ya bien conectado, o donde cerrar la brecha es
+    carísimo por persona, baja en prioridad vial (probablemente necesita otro tipo de inversión).
+    Exponentes supuestos. El costo de la brecha sale de la red inventariada (km en mal estado × costo unitario).
+
+# Calidad de los datos: cuántos años de antigüedad se aceptan para considerar «reciente» un indicador.
+# No cambia el ranking: se muestra la confianza por municipio y la antigüedad de cada dato (app/vulnerability/calidad.py).
+calidad_datos:
+  antiguedad_max_anios: 5
+  anio_actual: null               # null = año del sistema; fijar un año solo en pruebas
+  estado: supuesto
+  fuente: null
+  nota: >
+    Supuesto de la maqueta. Un censo (cada ~10 años) y una encuesta anual no envejecen igual: quizá el umbral deba variar por
+    indicador. La confianza de un municipio es el % de los indicadores configurados con dato y año reciente; un indicador sin
+    dato o sin año conocido no suma. PENDIENTE: validar con la autora y con revisores.

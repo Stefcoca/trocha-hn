@@ -1,0 +1,16 @@
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--calcite-spacing-lg);
+}
+
+.acciones {
+  display: flex;
+  gap: var(--calcite-spacing-md);
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--calcite-spacing-lg);
+}

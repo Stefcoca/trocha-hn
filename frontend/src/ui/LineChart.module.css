@@ -1,0 +1,27 @@
+.grafico {
+  width: 100%;
+  height: auto;
+}
+
+.linea {
+  fill: none;
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.eje {
+  stroke: var(--calcite-color-border-2);
+  stroke-width: 1px;
+}
+
+.banda {
+  fill: var(--calcite-color-brand);
+  opacity: 0.16;
+}
+
+.texto {
+  fill: var(--calcite-color-text-3);
+  font-size: 11px;
+  font-family: inherit;
+}

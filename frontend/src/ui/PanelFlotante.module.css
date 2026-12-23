@@ -1,0 +1,19 @@
+/* flex y alto automáticos: el panel de Calcite viene al 100 % de alto y, plegado, llenaría la columna en vez de achicarse a su encabezado. */
+.caja {
+  width: min(340px, 100%);
+  height: auto;
+  max-height: 100%;
+  flex-grow: 0;
+  flex-shrink: 1;
+  flex-basis: auto;
+  border-radius: var(--calcite-corner-radius-sm);
+  box-shadow: var(--calcite-shadow-md);
+  overflow: hidden;
+}
+
+.cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--calcite-spacing-sm);
+  padding: var(--calcite-spacing-md);
+}

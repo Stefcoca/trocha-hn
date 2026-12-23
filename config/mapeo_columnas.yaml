@@ -1,0 +1,49 @@
+# Mapeo de columnas de los archivos REALES al esquema interno.
+#
+# Cómo se usa:
+#   1. Copia tu archivo (shapefile completo, .gpkg, .geojson, .csv...) a data/real/<dataset>/
+#   2. Si sus columnas no se llaman como el esquema interno (ver "Datos y normativas" en la app o
+#      docs/02_CATALOGO_DATOS.md), descríbelo aquí.
+#   3. Abre la app: el inventario dirá REAL si validó, o mostrará los errores exactos si no.
+#   (Opcional) python scripts/ingest.py <dataset> <archivo>  deja una copia ya normalizada en GeoJSON/CSV.
+#
+# Claves por dataset (todas opcionales):
+#   columnas:   {nombre_interno: nombre_en_tu_archivo}
+#   valores:    {nombre_interno: {valor_en_tu_archivo: valor_interno}}   (no distingue mayúsculas)
+#   constantes: {nombre_interno: valor}        para columnas que tu archivo no trae y son iguales para todo
+#   crs_origen: "EPSG:xxxxx"                   SOLO si el archivo no trae .prj / CRS declarado
+#   capa:       nombre de la capa              para .gdb / .gpkg con varias capas
+#   col_lon / col_lat:                         para CSV/Excel de puntos con coordenadas
+#
+# CRS frecuentes en datos hondureños (confirmados en la base EPSG; cuál usa cada institución: VERIFICAR con el .prj):
+#   EPSG:4326   WGS 84 geográficas (lat/lon)
+#   EPSG:32616  WGS 84 / UTM zona 16N   (casi todo el país, al oeste de 84°W)
+#   EPSG:32617  WGS 84 / UTM zona 17N   (extremo oriental: parte de Gracias a Dios)
+#   EPSG:26716  NAD27 / UTM zona 16N    (cartografía antigua, hojas 1:50,000; desfase de ~200 m respecto a WGS84 si se confunde)
+#   EPSG:31970  SIRGAS 2000 / UTM zona 16N (equivalente práctico a WGS84 para este uso)
+
+datasets: {}
+
+# ---- EJEMPLOS (descomentar y adaptar; quitar el "{}" de arriba) ----
+# datasets:
+#   red_vial:
+#     # p. ej. un shapefile de red vial con columnas CODIGO, NOMBRE, TIPO_RODAD, CLASE, ANCHO
+#     columnas: {carretera_id: CODIGO, nombre: NOMBRE, superficie: TIPO_RODAD, clasificacion: CLASE, ancho_m: ANCHO}
+#     valores:
+#       superficie: {pavimentada: pavimentada, asfalto: pavimentada, concreto: pavimentada,
+#                    "material selecto": no_pavimentada, tierra: no_pavimentada, balasto: no_pavimentada}
+#     constantes: {jerarquia: ramal}
+#   escuelas:
+#     # p. ej. un Excel/CSV de centros educativos con coordenadas
+#     col_lon: LONGITUD
+#     col_lat: LATITUD
+#     columnas: {nombre: NOMBRE_CENTRO, nivel: NIVEL}
+#   areas_protegidas:
+#     columnas: {nombre: NOMBRE, categoria: CATEGORIA}
+#     constantes: {zona: amortiguamiento}      # si la capa no trae zonificación
+#   amenazas:
+#     columnas: {nivel: GRADO}
+#     valores: {nivel: {bajo: baja, medio: media, alto: alta, "muy alto": alta}}
+#     constantes: {tipo: deslizamiento}
+#   limites_admin:
+#     columnas: {codigo: COD_MUNI, municipio: NOMBRE, departamento: DEPTO}

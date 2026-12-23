@@ -1,0 +1,65 @@
+# Tamizaje ambiental preliminar por tramo.
+#
+# ██ NO ES UNA CATEGORIZACIÓN LEGAL ██  Solo cruza el tramo con capas ambientales y levanta alertas.
+# La categoría de un proyecto y si requiere licencia la define la Tabla de Categorización Ambiental vigente
+# del SINEIA (Acuerdo Ministerial 705-2021 según lo encontrado; VERIFICAR vigencia) y la autoridad ambiental (SERNA).
+# Las áreas protegidas las administra el ICF (SINAPH).
+
+corredor_m: 50                    # semiancho del corredor de análisis a cada lado del eje
+estado: supuesto
+fuente: null
+nota: "50 m es un corredor de análisis, NO el derecho de vía legal (ver Ley de Vías de Comunicación Terrestre)."
+
+umbral_bosque_pct: 20             # % del corredor cubierto por bosque para levantar alerta
+
+reglas:
+  estado: referenciado
+  fuente: sineia_tabla_categorizacion
+  nota: >
+    Las alertas siguen el principio general del SINEIA (más impacto/riesgo potencial = más requisitos) y de la
+    Ley Forestal (zonas núcleo y de amortiguamiento). Los niveles de salida son de la maqueta, no categorías legales.
+  lista:
+    - {id: A1, condicion: zona_nucleo,         nivel: alto,  mensaje: "Cruza ZONA NÚCLEO de un área protegida: consultar al ICF antes de cualquier obra; probablemente restringido."}
+    - {id: A2, condicion: zona_amortiguamiento, nivel: medio, mensaje: "Dentro de zona de amortiguamiento: revisar plan de manejo del área y pedir dictamen al ICF."}
+    - {id: A3, condicion: bosque,              nivel: medio, mensaje: "Corredor con cobertura boscosa significativa: evitar ampliaciones; verificar necesidad de permisos forestales."}
+    - {id: A4, condicion: cruce_cauce,         nivel: medio, mensaje: "Cruza cauces: obras de drenaje mayores pueden requerir estudio hidrológico y permisos."}
+    - {id: A5, condicion: obra_mayor,          nivel: medio, mensaje: "El tratamiento propuesto es mejoramiento/reconstrucción: verificar categoría en la Tabla de Categorización Ambiental."}
+
+dictamen:                         # el nivel final es el máximo de las alertas activas
+  alto:  "Requiere consulta previa con ICF/SERNA (posible restricción o estudio ambiental)"
+  medio: "Revisar: puede requerir trámite ambiental según la Tabla de Categorización vigente"
+  bajo:  "Sin alertas en el tamizaje (mantenimiento sobre vía existente); confirmar en la Tabla de Categorización"
+  sin_evaluar: "Falta la capa de áreas protegidas: no se puede afirmar que no haya alerta; verificar con el ICF"
+
+# Ruta de trámite ambiental según el tipo de obra propuesta.
+# Fuente: Manual de Carreteras, Tomo 8 "Guía ambiental para proyectos viales" (SOPTRAVI, Louis Berger Group), §5.
+tramites:
+  estado: referenciado
+  fuente: hn_manual_carreteras
+  nota: >
+    La guía distingue proyectos de MANTENIMIENTO (obras menores y periódicas: limpieza de drenajes, reconformación de
+    cunetas no revestidas, limpieza de servidumbre de vía) de proyectos de CONSTRUCCIÓN y REHABILITACIÓN. Es
+    anterior al Reglamento SINEIA vigente y a la Tabla de Categorización actual: VERIFICAR vigencia de formularios,
+    nombres de instituciones y criterios antes de usarla. No equivale a una categorización legal.
+  por_tipo_obra:
+    mantenimiento:
+      ruta: mantenimiento
+      seccion: "5.1"
+      formulario: DECA-001-A
+      texto: >
+        Ruta de mantenimiento: solicitud y registro con el formulario DECA-001-A ante la unidad ambiental, seguida de
+        categorización y dictamen. La guía define como mantenimiento las obras menores y periódicas (limpieza de
+        drenajes, reconformación de cunetas no revestidas, limpieza de servidumbre). CONFIRMAR que la actividad
+        propuesta califica como tal. ADVERTENCIA: este trámite sigue el Tomo 8, que es ANTERIOR. La Tabla de Categorización
+        vigente (Acuerdo 705-2021) tiene 4 categorías y dimensiona la obra por kilómetros del proyecto (pendiente: docs/09, T14).
+    rehabilitacion: &ruta_construccion
+      ruta: construccion_rehabilitacion
+      seccion: "5.2"
+      formulario: DECA-001-B
+      texto: >
+        Ruta de construcción/rehabilitación: formulario DECA-001-B y categorización del proyecto. Categoría I: no
+        requiere EIA, pero sí Plan de Manejo Ambiental. Categoría II: requiere EIA con términos de referencia propios.
+        La categoría la determina el diagnóstico de la autoridad, no este tamizaje. ADVERTENCIA: las categorías I y II son del
+        Tomo 8, que es ANTERIOR. La Tabla vigente (Acuerdo 705-2021) tiene 4 categorías y dimensiona la obra por kilómetros del
+        proyecto (pendiente: docs/09, T14).
+    mejoramiento: *ruta_construccion

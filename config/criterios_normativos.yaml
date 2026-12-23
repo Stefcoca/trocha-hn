@@ -1,0 +1,131 @@
+# Criterios que VARÍAN SEGÚN LA FUENTE normativa. Cada fuente es un «perfil» con sus propios valores y su propio `estado` y `fuente`.
+#
+# Para qué sirve: las fuentes que se leyeron NO coinciden entre sí (balasto: IP de 6 a 9, de 6 a 12 y de 5 a 11; CBR mayor de 25, mayor de 20 y sin exigirlo).
+# En vez de elegir una a escondidas, el sistema guarda las tres y evalúa contra todas (app/norms/criterios.py, /api/criterios).
+# Detalle de lo leído y de dónde sale cada número: docs/08, secciones 10, 12, 13, 14 y 17.
+#
+# ██ QUIÉN ELIGE ██  `perfil_activo.valor` lo elige la ingeniera (docs/09, P6: qué especificación aplica hoy la SIT).
+# Si es null, NO se declara ganadora ninguna fuente: se muestran todas. Si tiene valor, esa fuente da el resultado principal y las demás se muestran como contraste.
+#
+# ██ SIEMPRE LA FUENTE ██  Cada perfil lleva `fuente` (id en data/catalog/normativas.yaml) y `referencia` (documento, edición, sección y página). Todo lo que la API devuelve
+# (valores, reglas, resultados) arrastra esa fuente; un test falla si un perfil no tiene `referencia`.
+#
+# Cómo se escribe un criterio de aceptación (bloque `tipo: aceptacion`):
+#   ll: {max: 35}                          -> límite máximo, INCLUIDO por defecto
+#   cbr: {min: 20, incluye_min: false}     -> «mayor de 20»: el 20 NO cumple
+#   ip: {min: 6, max: 12}                  -> rango, ambos extremos incluidos por defecto
+#   cbr: null                              -> la fuente NO lo exige (se leyó la especificación y no está)
+#   (clave ausente)                        -> la fuente NO CONSTA: no se leyó o no lo trata. NO es lo mismo que null.
+# Campos que se miden en la muestra: ll, ip, cbr, n200_pasa (% que pasa el tamiz N° 200), n4_pasa o n4_retenido (el sistema calcula uno desde el otro:
+# retenido = 100 - pasa), desgaste_la (% de Los Ángeles) y p50mm_pasa (% que pasa 50 mm).
+# Los valores NO leídos con certeza se quedan fuera, no se rellenan. Peso unitario y tamaño máximo no se evalúan porque cada fuente usa otro ensayo
+# (T-19 suelto, Próctor estándar...) y compararlos daría un resultado engañoso.
+
+perfil_activo:
+  nombre: "Fuente normativa activa para los criterios de balasto y conformación"
+  valor: sieca_2023
+  estado: decision_usuaria
+  fuente: null
+  nota: >
+    DECISIÓN PROVISIONAL DE LA INGENIERA (16-nov-2026, conversación de trabajo): «por ahora manejemos SIECA». Es una elección de trabajo, NO una validación: no se contrastó con
+    la práctica de la SIT (docs/09, P6 y T16). Las otras fuentes (sit_lpr_108_2022, soptravi_tomo5_1996) se siguen mostrando como contraste. Para cambiarla, editar `valor`;
+    para volver a no declarar ninguna ganadora, ponerlo en null.
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Balasto (material selecto de rodadura): ¿cumple un banco de préstamo? Se evalúa una muestra contra cada fuente.
+# ---------------------------------------------------------------------------------------------------------------------------
+balasto:
+  tipo: aceptacion
+  perfiles:
+    sit_lpr_108_2022:
+      nombre: "Balasto · SIT, pliego LPR-SIT-108-2022 (jul-2022)"
+      estado: referenciado
+      fuente: sit_ete_conservacion_no_pav
+      referencia: "Pliego LPR-SIT-108-2022 (SIT, julio de 2022), especificación del renglón 7 «material selecto balastado»; docs/08, sección 10"
+      nota: >
+        Especificación «material selecto balastado» (renglón 7), leída completa (docs/08, sección 10). El pliego admite hasta 2 puntos por encima en los límites marcados con
+        asterisco si un tramo de prueba de unos 100 m demuestra que funciona: esa tolerancia NO se aplica aquí. No trae límite de desgaste de Los Ángeles (null).
+      criterios:
+        ll: {max: 35}
+        ip: {min: 6, max: 12}
+        cbr: {min: 20, incluye_min: false}
+        n200_pasa: {min: 5, max: 15}
+        n4_retenido: {min: 40, max: 65}
+        desgaste_la: null
+    soptravi_tomo5_1996:
+      nombre: "Balasto · Manual de Carreteras, Tomo 5 (SOPTRAVI, dic-1996), especificación «Balastado»"
+      estado: referenciado
+      fuente: hn_manual_carreteras
+      referencia: "Manual de Carreteras de Honduras, Tomo 5 (SOPTRAVI, dic-1996), especificaciones especiales de mantenimiento, «Balastado», págs. 48 y 49 (PDF 491 y 492); docs/08, sección 17"
+      nota: >
+        Capítulo de especificaciones especiales de mantenimiento, págs. 48 y 49 (PDF 491 y 492); valores verificados en la imagen de la página (docs/08, sección 17).
+        El capítulo se declara «una guía para la redacción definitiva» de los pliegos, no una norma que obligue por sí sola. Tamaño máximo 2" y peso unitario mayor
+        de 1,200 kg/m3 no se evalúan.
+      criterios:
+        ll: {max: 35, incluye_max: false}
+        ip: {min: 6, max: 9}
+        cbr: {min: 25, incluye_min: false}
+        n200_pasa: {min: 10, max: 15}
+        n4_pasa: {min: 30, max: 70}
+        desgaste_la: {max: 40, incluye_max: false}
+    sieca_2023:
+      nombre: "Balasto · SIECA, Manual Centroamericano de Mantenimiento, ed. 2023 (sección 203)"
+      estado: referenciado
+      fuente: sieca_mantenimiento
+      referencia: "SIECA, Manual Centroamericano de Mantenimiento de Carreteras, ed. 2023, sección 203.02 y cuadro 203-1, págs. 75 y 76 impresas (PDF 77 y 78); cuadro contrastado con la edición CEPAL (LC/MEX/TS.2024/18), pág. 84; docs/08, secciones 12 y 13"
+      nota: >
+        Sección 203.02 y cuadro 203-1 (págs. 76 y 78 impresas), leídos en la imagen de la página y contrastados con la edición CEPAL (docs/08, secciones 12 y 13).
+        Es un manual REGIONAL; la edición 2010 trae otros valores (docs/08, sección 14). No exige CBR ni desgaste (null). Peso unitario suelto de al menos 1,470 kg/m3
+        (T-19) y tamaño máximo de 2/3 del espesor no se evalúan.
+      criterios:
+        ll: {max: 35}
+        ip: {min: 5, max: 11}
+        cbr: null
+        n200_pasa: {max: 18, incluye_max: false}
+        n4_pasa: {min: 25, max: 65}
+        p50mm_pasa: {min: 90, max: 100}
+        desgaste_la: null
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Conformación de la superficie de rodadura: son PARÁMETROS de ejecución, no de aceptación; solo se comparan.
+# ---------------------------------------------------------------------------------------------------------------------------
+conformacion:
+  tipo: parametros
+  perfiles:
+    sit_lpr_108_2022:
+      nombre: "Conformación · SIT, pliego LPR-SIT-108-2022, «conformación de carretera balastada»"
+      estado: referenciado
+      fuente: sit_ete_conservacion_no_pav
+      referencia: "Pliego LPR-SIT-108-2022 (SIT, julio de 2022), especificación del renglón 6 «conformación de carretera balastada»; docs/08, sección 10"
+      nota: "Renglón 6, por km terminado; solo aplica cuando queda material selecto remanente. Incluye reconformar las cunetas (docs/08, sección 10)."
+      criterios:
+        escarificar_cm: {valor: 10}
+        bombeo_pct: {min: 3, max: 5}
+        compactacion: {pct: 95, ensayo: "AASHTO T-99"}
+        unidad_pago: {valor: "km terminado"}
+    soptravi_tomo5_1996:
+      nombre: "Conformación · Manual de Carreteras, Tomo 5 (dic-1996), «conformación de superficies no pavimentadas»"
+      estado: referenciado
+      fuente: hn_manual_carreteras
+      referencia: "Manual de Carreteras de Honduras, Tomo 5 (SOPTRAVI, dic-1996), especificaciones especiales de mantenimiento, «Conformación de superficies no pavimentadas», págs. 44 a 46 (PDF 487 a 489); docs/08, sección 17"
+      nota: >
+        Págs. 44 a 46 del capítulo de mantenimiento (docs/08, sección 17). En caminos revestidos con material selecto la escarificación se limita al espesor
+        remanente de ese material. «Guía para la redacción» de pliegos, no norma que obligue por sí sola.
+      criterios:
+        escarificar_cm: {valor: 15}
+        bombeo_pct: {min: 3, max: 6}
+        compactacion: {pct: 100, ensayo: "AASHTO T-99"}
+        unidad_pago: {valor: "km terminado"}
+    sieca_2023:
+      nombre: "Conformación · SIECA ed. 2023, sección 201 (conformación de carreteras de tierra)"
+      estado: referenciado
+      fuente: sieca_mantenimiento
+      referencia: "SIECA, Manual Centroamericano de Mantenimiento de Carreteras, ed. 2023, sección 201, pág. 73 impresa (PDF 75); docs/08, sección 12"
+      nota: >
+        Sección 201 (pág. 73 impresa). El texto dice «espesor mínimo de 15 cm» (no usa el verbo escarificar). La densidad es una RECOMENDACIÓN («se recomienda alcanzar»). Bombeo de 3 a 4 %, y hasta 5 % en casos especiales.
+        La sección 202 (camino balastado) usa otros valores: bombeo de 2 a 4 % y 97 % del T-180 (docs/08, sección 12).
+      criterios:
+        escarificar_cm: {valor: 15}
+        bombeo_pct: {min: 3, max: 4}
+        compactacion: {pct: 95, ensayo: "AASHTO T-99"}
+        unidad_pago: {valor: "m, m2 o km"}

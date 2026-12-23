@@ -1,0 +1,31 @@
+# Relación beneficio/costo simplificada (OPCIONAL, solo orientativa).
+#
+#   beneficio anual = TPDA × 365 × longitud_km × (COV_antes − COV_después)
+#   B/C = valor presente de beneficios (horizonte, tasa) / costo de la intervención
+#
+# Es una versión mínima del enfoque de excedente del consumidor de HDM-4 / RED (Banco Mundial).
+# No incluye ahorros de tiempo, tránsito generado, mantenimiento futuro ni valor residual.
+# Para una evaluación real usar RED (caminos de bajo tránsito) o HDM-4.
+
+tasa_descuento: 0.12
+horizonte_anios: 10
+estado: supuesto
+fuente: sefin_guia_metodologica
+nota: >
+  12 % se usa en evaluaciones de proyectos en Honduras (p. ej. documentos del BID), pero la tasa social
+  de descuento oficial debe tomarse de las Normas Técnicas de Inversión Pública / guía de SEFIN (VERIFICAR).
+
+costo_operacion_vehicular_hnl_por_veh_km:    # COV promedio de la flota según condición del tramo
+  pavimentada:    {bueno: 9.0,  regular: 10.5, malo: 13.0, muy_malo: 16.0, sin_dato: 11.0}
+  no_pavimentada: {bueno: 12.0, regular: 14.5, malo: 18.5, muy_malo: 24.0, sin_dato: 16.0}
+  estado: supuesto
+  fuente: banco_mundial_red
+  nota: "Valores ILUSTRATIVOS. Calcularlos con HDM-4/RED y la flota y precios de Honduras."
+
+condicion_despues:               # categoría de condición que deja cada tipo de obra
+  mantenimiento: regular
+  rehabilitacion: bueno
+  mejoramiento: bueno
+  estado: supuesto
+  fuente: null
+  nota: "Simplificación; el mantenimiento rutinario apenas cambia la condición."

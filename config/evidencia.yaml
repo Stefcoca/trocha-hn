@@ -1,0 +1,39 @@
+# Evidencia en video de un punto de estudio: cómo se registran los videos y se extraen los fotogramas para inspeccionarlos sin ir a campo.
+#
+# ██ ES UNA FUENTE DE EVIDENCIA, NO UN DIAGNÓSTICO ██  Los fotogramas se revisan por una persona (inspección asistida). Hoy NO hay modelo de visión entrenado.
+# ██ LÍMITES DEL DATO ██  El GPS de un celular tiene 5 a 10 m de error: un fotograma puede caer en el tramo vecino. Un video de otra persona puede mostrar rostros y placas.
+
+extraccion:
+  cada_m_defecto: 10
+  cada_m_minimo: 2
+  cada_m_maximo: 100
+  distancia_max_a_via_m: 30
+  max_fotogramas_por_video: 2000
+  estado: supuesto
+  fuente: null
+  nota: >
+    Valores de trabajo, NO tomados de ningún documento: un fotograma cada 10 m de recorrido, y un fotograma se asigna a un tramo solo si cae a menos de 30 m del eje
+    (más lejos queda «sin tramo»). Hay que ajustarlos con un recorrido real. Con GPS de celular (5 a 10 m de error) un fotograma de borde de tramo puede asignarse al vecino.
+
+registro:
+  extensiones_video: [".mp4", ".mov", ".m4v", ".avi", ".mkv", ".webm", ".wmv", ".mts", ".m2ts", ".3gp", ".mpg", ".mpeg"]
+  extensiones_traza: [".gpx", ".srt", ".kml", ".kmz", ".tcx", ".geojson", ".json", ".csv"]
+  condiciones_validas: [seco, humedo, lluvia, noche, contraluz]
+  origenes_validos: [propio, otra_persona]
+  distancia_max_traza_a_proyecto_m: 500
+  estado: supuesto
+  fuente: null
+  nota: >
+    Un video de otra persona exige que se registre su consentimiento. Todo video entra marcado «sin difuminar» (rostros y placas visibles) y no se comparte ni se exporta
+    hasta que exista un paso de difuminado (docs/09, T7). La distancia máxima entre la traza del video y el proyecto (500 m) es un valor de trabajo para avisar de un video que no es de este lugar.
+
+inspeccion_asistida:
+  fotogramas_minimos_por_tramo: 5
+  severidad_agregada: maxima
+  estado: supuesto
+  fuente: null
+  nota: >
+    Valores de trabajo, NO tomados de ningún documento. Un tramo solo recibe inspección si una persona revisó al menos 5 de sus fotogramas (con menos, se informa como pendiente y no se inventa
+    un índice). La extensión de cada daño se estima como el porcentaje de fotogramas REVISADOS del tramo donde se marcó (como hace ml/aggregate.py con las detecciones del modelo): es un proxy,
+    no una medición en metros. La severidad del tramo es la MÁS ALTA marcada en sus fotogramas («maxima», conservador; la otra opción es «mediana»). Los tipos de daño y sus severidades salen
+    de ml/classes.yaml, cuyos rangos son orientativos y hay que confirmarlos contra el manual antes de usarlos en campo.

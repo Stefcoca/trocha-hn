@@ -1,0 +1,113 @@
+# Clases del modelo de visión y su traducción a los "tipos de daño" de config/condicion.yaml.
+# El `id` es el índice de clase YOLO. NO cambiar el orden una vez que se empezó a etiquetar.
+#
+# Dos modelos separados (uno por superficie): las texturas y los daños son distintos y mezclarlos empeora ambos.
+
+pavimentada:
+  nombre_modelo: danos_pavimento
+  origen_inicial: "RDD2022 (clases D00, D10, D20, D40) + ajuste fino con fotos hondureñas"
+  clases:
+    - id: 0
+      nombre: grieta_longitudinal
+      rdd2022: D00
+      definicion: "Grieta paralela al eje de la vía (incluye junta longitudinal abierta)."
+      severidad: {baja: "fina, < 3 mm, sin ramificar", media: "3–10 mm o con ramificaciones leves", alta: "> 10 mm, con desprendimiento de bordes"}
+    - id: 1
+      nombre: grieta_transversal
+      rdd2022: D10
+      definicion: "Grieta perpendicular al eje."
+      severidad: {baja: "fina, < 3 mm", media: "3–10 mm", alta: "> 10 mm o escalonada"}
+    - id: 2
+      nombre: piel_cocodrilo
+      rdd2022: D20
+      definicion: "Malla de grietas interconectadas (fatiga), normalmente en las huellas."
+      severidad: {baja: "malla incipiente, bloques grandes", media: "malla definida, bloques < 30 cm", alta: "bloques sueltos, bombeo de finos o hundimiento"}
+    - id: 3
+      nombre: bache
+      rdd2022: D40
+      definicion: "Pérdida localizada de la capa de rodadura que deja una cavidad."
+      severidad: {baja: "< 25 mm de profundidad o < 30 cm de diámetro", media: "25–50 mm", alta: "> 50 mm o expone la base"}
+  # Clases propias que RDD2022 NO trae; añadir cuando haya ≥ 300 ejemplos etiquetados de cada una:
+  clases_futuras: [parche_deteriorado, desprendimiento, ahuellamiento]
+  nota_severidad: "Los umbrales en mm siguen el espíritu del manual de daños del PCI; confirmar contra ASTM D6433 antes de usarlos en campo."
+
+no_pavimentada:
+  nombre_modelo: danos_no_pavimentada
+  origen_inicial: "No existe dataset público equivalente: 100 % fotos propias etiquetadas"
+  # Fuente de definiciones y severidades: TM 5-626 (usace_tm_5_626), Apéndice B, leído completo (7 daños, códigos URCI 81 a 87).
+  # `urci` = código del daño en el URCI; `null` = no es un daño del URCI (viene del Tomo 4 de SOPTRAVI o es propio).
+  # `severidad_estado`: referenciado = copiada de la fuente (sin validar por una persona responsable); supuesto = sin fuente leída.
+  clases:
+    - id: 0
+      nombre: bache
+      urci: 85
+      definicion: "Depresión en forma de cuenco en la superficie, normalmente de menos de 1 m de diámetro (TM 5-626, B-6). Con o sin agua."
+      severidad: {baja: "profundidad 1.5–5 cm con diámetro < 0.6 m; o 5–10 cm con diámetro < 0.3 m", media: "1.5–5 cm con diámetro > 0.6 m; 5–10 cm con diámetro 0.3–0.6 m; o > 10 cm con diámetro < 0.3 m", alta: "5–10 cm con diámetro > 0.6 m; o > 10 cm con diámetro > 0.3 m"}
+      severidad_nota: "La severidad depende de profundidad Y diámetro (TM 5-626, tabla B-1). Si pasa de 1 m de diámetro, el URCI divide su área entre 7 y la cuenta como esa cantidad de baches. Menos de 1.5 cm de profundidad no está en la tabla."
+      severidad_estado: referenciado
+      fuente: "usace_tm_5_626, Apéndice B-6 y tabla B-1 (pág. B-4)"
+    - id: 1
+      nombre: ahuellamiento
+      urci: 86
+      definicion: "Depresión de la superficie en la huella de la rueda, paralela al eje (TM 5-626, B-7). Por deformación permanente de alguna capa o de la subrasante."
+      severidad: {baja: "< 2.5 cm de profundidad", media: "2.5–7.5 cm", alta: "> 7.5 cm"}
+      severidad_estado: referenciado
+      fuente: "usace_tm_5_626, Apéndice B-7 (pág. B-4)"
+    - id: 2
+      nombre: erosion
+      urci: null
+      definicion: "Surcos o cárcavas hechos por el agua que corre SOBRE la calzada (lavado). El Tomo 4 la lista entre los deterioros de la calzada natural y la describe como «surcos perpendiculares al eje»; su dirección exacta está por confirmar."
+      severidad: {baja: "surcos < 5 cm", media: "5–15 cm", alta: "cárcavas > 15 cm o que cortan el paso"}
+      severidad_estado: supuesto
+      fuente: "hn_manual_carreteras, Tomo 4, Cap. I – 402 a 403 (PDF 411): solo nombra el deterioro. La escala de severidad NO sale de ninguna fuente leída."
+    - id: 3
+      nombre: corrugacion
+      urci: 83
+      definicion: "Crestas y valles muy juntos, a intervalos regulares, perpendiculares al sentido del tránsito (calamina). Se forman en cuestas, curvas y zonas de aceleración o frenado (TM 5-626, B-4)."
+      severidad: {baja: "< 2.5 cm de profundidad", media: "2.5–7.5 cm", alta: "> 7.5 cm"}
+      severidad_estado: referenciado
+      fuente: "usace_tm_5_626, Apéndice B-4 (pág. B-1)"
+    - id: 4
+      nombre: drenaje_deficiente
+      urci: 82
+      definicion: "Cunetas y alcantarillas que no conducen el agua por mal estado o forma: agua empozada, cuneta con maleza o escombros, cuneta erosionada hacia el hombro o la calzada (TM 5-626, B-3)."
+      severidad: {baja: "poca agua empozada o huellas de empozamiento en la cuneta; maleza o escombros", media: "agua empozada sobre la calzada; maleza o escombros; cuneta erosionada hacia el hombro o la calzada", alta: "mucha agua empozada; agua que cruza o corre por la calzada; maleza o escombros; cuneta erosionada"}
+      severidad_estado: referenciado
+      fuente: "usace_tm_5_626, Apéndice B-3 (págs. B-1 y B-3)"
+    - id: 5
+      nombre: perdida_grava
+      urci: 87
+      definicion: "Agregado suelto sobre la calzada o el hombro; el tránsito lo corre fuera de la huella y forma cordones (bermas) en el centro o en el borde (TM 5-626, B-8: «loose aggregate»). También se marca la grava ausente con la subrasante visible."
+      severidad: {baja: "agregado suelto, o cordón de < 5 cm de alto en el hombro o zona poco transitada", media: "cordón de 5–10 cm; suele haber muchos finos sobre la calzada", alta: "cordón de > 10 cm"}
+      severidad_nota: "La escala sale de la altura del cordón (URCI). «Subrasante visible» NO es parte de la definición del URCI: se agregó de la versión anterior de este archivo y queda sin escala de fuente."
+      severidad_estado: referenciado
+      fuente: "usace_tm_5_626, Apéndice B-8 (págs. B-4 y B-5)"
+  # Daños del URCI que una foto frontal NO califica bien: se anotan en la inspección de campo, no se etiquetan con caja.
+  atributos_manuales: [seccion_transversal, polvo, espesor_grava_cm, ancho_m, alcantarillas_requeridas]
+  manuales_detalle:
+    seccion_transversal:
+      urci: 81
+      definicion: "Calzada sin bombeo suficiente para llevar el agua a las cunetas (en curvas con peralte no se usa bombeo). TM 5-626, B-2."
+      severidad: {baja: "poca agua empozada sobre la calzada; calzada completamente plana", media: "agua empozada moderada; calzada en forma de artesa", alta: "mucha agua empozada; depresiones fuertes"}
+      como_se_mide_urci: "Metros lineales por unidad de muestra, a lo largo del eje, de un borde de hombro al otro."
+      por_que_no_es_etiqueta: "El bombeo y la planitud se ven en una sección transversal, no en una foto frontal. El agua empozada sí se ve, y entonces se marca como bache o drenaje_deficiente según dónde esté."
+      fuente: "usace_tm_5_626, Apéndice B-2 (pág. B-1)"
+    polvo:
+      urci: 84
+      definicion: "Polvo que levanta el tránsito al pasar; es un peligro para los vehículos que siguen o adelantan (TM 5-626, B-5)."
+      severidad: {baja: "polvo fino que no tapa la visibilidad", media: "nube moderada que tapa en parte la visibilidad y obliga a bajar la velocidad", alta: "nube muy espesa que tapa casi toda la visibilidad y obliga a reducir mucho la velocidad o parar"}
+      como_se_mide_urci: "Se maneja a 40 km/h y se mira la nube de polvo; una sola calificación por unidad de muestra. No se mide en densidad. Descuento fijo: baja 2, media 4, alta 15 puntos (figura C-4)."
+      por_que_no_es_etiqueta: "Es un fenómeno de movimiento, no una forma fija en un fotograma. Se califica al recorrer el tramo."
+      fuente: "usace_tm_5_626, Apéndice B-5 (pág. B-4) y C-4 (pág. C-3)"
+  nota_severidad: "Severidades de bache, ahuellamiento, corrugación, drenaje, agregado suelto, sección transversal y polvo copiadas del TM 5-626, Apéndice B (leído). Las curvas de deducción (Apéndice C) NO están leídas ni implementadas. La severidad de erosión no tiene fuente."
+
+# De detecciones a daños por tramo (ml/aggregate.py). TODO esto es supuesto y debe calibrarse contra
+# inspección de campo (ver docs/04_GUIA_ENTRENAMIENTO_MODELO.md §Validación).
+agregacion:
+  confianza_minima: 0.35          # se descartan detecciones por debajo
+  frames_minimos_por_tramo: 5     # con menos imágenes no se emite inspección para ese tramo
+  distancia_max_a_via_m: 25       # una imagen más lejos que esto de cualquier tramo se descarta
+  # extensión_% = 100 × (imágenes del tramo con al menos una detección de esa clase) / (imágenes del tramo)
+  # severidad: según el área relativa media de la caja más grande por imagen (proxy: daño más grande = más severo)
+  severidad_por_area: {media_desde: 0.02, alta_desde: 0.08}
+  estado: supuesto

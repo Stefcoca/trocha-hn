@@ -1,0 +1,5 @@
+# TrochaHN · https://trochahn.com
+User-agent: *
+Allow: /
+
+Sitemap: https://trochahn.com/sitemap.xml

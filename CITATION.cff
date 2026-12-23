@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "Trocha HN: evaluación y priorización de caminos rurales no pavimentados en Honduras"
+message: "Si usas este software o su metodología, cítalo así. / If you use this software or its method, please cite it as below."
+type: software
+authors:
+  - family-names: "Coca"
+    given-names: "Stefany"
+repository-code: "https://github.com/Stefcoca/trocha-hn"
+url: "https://trochahn.com"
+license: Apache-2.0
+version: "0.1.0"
+date-released: "2026-12-23"
+keywords:
+  - caminos rurales
+  - unpaved roads
+  - GIS
+  - road asset management
+  - Honduras
